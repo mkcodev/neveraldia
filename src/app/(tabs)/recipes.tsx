@@ -8,6 +8,7 @@ import { Chip } from '@/components/chip';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { db } from '@/db/client';
+import { suggestWithAi } from '@/db/repositories/ai';
 import { listRecipeMatches, loadRecipes } from '@/db/repositories/recipes';
 import { t } from '@/i18n/es';
 import type { RecipeFilter, RecipeMatch } from '@/lib/recipes/match';
@@ -64,6 +65,11 @@ export default function RecipesScreen() {
   const [filter, setFilter] = useState<RecipeFilter>('all');
   const [matches, setMatches] = useState<RecipeMatch[]>([]);
   const [error, setError] = useState(false);
+  const [ideas, setIdeas] = useState<{ title: string; uses: string[]; summary: string }[] | null>(
+    null,
+  );
+  const [ideaError, setIdeaError] = useState<string | null>(null);
+  const [ideaBusy, setIdeaBusy] = useState(false);
 
   const load = useCallback(() => {
     try {
@@ -74,6 +80,20 @@ export default function RecipesScreen() {
     }
   }, [filter]);
   useFocusEffect(load);
+
+  const surprise = async () => {
+    setIdeaBusy(true);
+    setIdeaError(null);
+    const outcome = await suggestWithAi(db, { baseUrl: process.env.EXPO_PUBLIC_API_URL });
+    setIdeaBusy(false);
+    if (outcome.kind === 'error') {
+      setIdeas(null);
+      setIdeaError(t.recipes.surpriseErrors[outcome.reason]);
+      return;
+    }
+    setIdeas(outcome.ideas);
+    if (outcome.ideas.length === 0) setIdeaError(t.recipes.surpriseNone);
+  };
 
   const noRecipes = recipes.length === 0;
 
@@ -95,6 +115,33 @@ export default function RecipesScreen() {
             ))}
           </View>
         ) : null}
+        <View style={styles.surprise}>
+          <ActionButton
+            label={ideaBusy ? t.recipes.surpriseWorking : t.recipes.surprise}
+            disabled={ideaBusy}
+            onPress={() => void surprise()}
+          />
+          <ThemedText type="small" themeColor="textSecondary">
+            {t.recipes.surprisePrivacy}
+          </ThemedText>
+          {ideaError ? <ThemedText accessibilityRole="alert">⚠ {ideaError}</ThemedText> : null}
+          {ideas && ideas.length > 0 ? (
+            <View style={styles.ideas} accessibilityLiveRegion="polite">
+              <ThemedText type="smallBold">{t.recipes.surpriseTitle}</ThemedText>
+              {ideas.map((idea) => (
+                <ThemedView key={idea.title} type="backgroundElement" style={styles.card}>
+                  <ThemedText type="smallBold">{idea.title}</ThemedText>
+                  <ThemedText type="small">{idea.summary}</ThemedText>
+                  {idea.uses.length > 0 ? (
+                    <ThemedText type="small" themeColor="textSecondary">
+                      {t.recipes.surpriseUses(idea.uses)}
+                    </ThemedText>
+                  ) : null}
+                </ThemedView>
+              ))}
+            </View>
+          ) : null}
+        </View>
         {error ? (
           <View style={styles.empty}>
             <ThemedText type="subtitle" style={styles.centered}>
@@ -141,6 +188,8 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  surprise: { gap: Spacing.one },
+  ideas: { gap: Spacing.two, marginTop: Spacing.two },
   list: { gap: Spacing.two, paddingVertical: Spacing.two },
   card: { borderRadius: 16, padding: Spacing.three, gap: Spacing.one },
   empty: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: Spacing.two },

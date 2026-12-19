@@ -34,3 +34,25 @@ export type ApiErrorCode =
 export const apiErrorSchema = z.object({
   error: z.enum(['invalid_request', 'rate_limited', 'busy', 'bad_model_output', 'unavailable']),
 });
+
+export const MAX_SUGGEST_NAMES = 15;
+
+export const suggestRequestSchema = z.object({
+  deviceId: z.string().min(8).max(64),
+  /** Normalized names of what expires first (10-15 at most). */
+  names: z.array(z.string().trim().min(1).max(60)).min(1).max(MAX_SUGGEST_NAMES),
+});
+export type SuggestRequest = z.infer<typeof suggestRequestSchema>;
+
+export const suggestResponseSchema = z.object({
+  ideas: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(80),
+        uses: z.array(z.string().trim().min(1).max(60)).max(10),
+        summary: z.string().trim().min(1).max(280),
+      }),
+    )
+    .max(5),
+});
+export type SuggestResponse = z.infer<typeof suggestResponseSchema>;

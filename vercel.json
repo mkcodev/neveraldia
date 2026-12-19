@@ -1,5 +1,6 @@
 {
   "functions": {
-    "api/parse.ts": { "maxDuration": 15 }
+    "api/parse.ts": { "maxDuration": 15 },
+    "api/suggest.ts": { "maxDuration": 15 }
   }
 }

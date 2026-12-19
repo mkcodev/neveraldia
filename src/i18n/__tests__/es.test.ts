@@ -15,6 +15,7 @@ describe('es strings', () => {
       shopping: 'Lista',
       recipes: 'Recetas',
       settings: 'Ajustes',
+      expiring: 'Caducan',
     });
   });
 

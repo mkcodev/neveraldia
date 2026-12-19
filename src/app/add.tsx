@@ -15,6 +15,7 @@ import type { products } from '@/db/schema';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
 import { addDays, isValidDateString, toDateString } from '@/lib/dates';
+import { rescheduleExpiryNotifications } from '@/notifications';
 import { MaxContentWidth, MIN_TOUCH_TARGET, Spacing } from '@/theme';
 
 type Product = typeof products.$inferSelect;
@@ -65,6 +66,7 @@ export default function AddProductScreen() {
           ? selected
           : findOrCreateProduct(db, { name, defaultUnit: unit, defaultZone: zone });
       addBatch(db, { productId: product.id, quantity: qty, unit, zone, expiresAt: date || null });
+      void rescheduleExpiryNotifications();
       router.back();
     } catch {
       setErrors({ save: t.add.errors.save });

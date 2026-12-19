@@ -16,6 +16,11 @@ export default function AppTabs() {
         <NativeTabs.Trigger.Icon md="kitchen" />
       </NativeTabs.Trigger>
 
+      <NativeTabs.Trigger name="expiring">
+        <NativeTabs.Trigger.Label>{t.tabs.expiring}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon md="schedule" />
+      </NativeTabs.Trigger>
+
       <NativeTabs.Trigger name="shopping">
         <NativeTabs.Trigger.Label>{t.tabs.shopping}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon md="shopping_cart" />

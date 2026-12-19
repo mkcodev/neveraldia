@@ -11,6 +11,7 @@ export const es = {
     shopping: 'Lista',
     recipes: 'Recetas',
     settings: 'Ajustes',
+    expiring: 'Caducan',
   },
   inventory: {
     title: 'Inventario',
@@ -113,6 +114,29 @@ export const es = {
     title: 'Ajustes',
     emptyTitle: 'Sin ajustes todavía',
     emptyBody: 'Aquí podrás configurar avisos, copia de seguridad y más.',
+    advanceTitle: 'Avisos de caducidad',
+    advanceBody: 'Cuántos días antes de que caduque un producto quieres que te avisemos.',
+    advanceOption: (days: number) => (days === 1 ? '1 día antes' : `${days} días antes`),
+    saveError: 'No se pudo guardar el ajuste.',
+    permissionDenied:
+      'Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir avisos.',
+  },
+  notifications: {
+    channel: 'Caducidades',
+    title: 'Productos a punto de caducar',
+    body: (names: string[]) =>
+      names.length <= 3
+        ? `Caducan pronto: ${names.join(', ')}.`
+        : `Caducan pronto: ${names.slice(0, 3).join(', ')} y ${names.length - 3} más.`,
+    freeze: (names: string[]) => `Congélalo ya: ${names.join(', ')}.`,
+  },
+  expiring: {
+    title: 'Caducidades',
+    emptyTitle: 'Nada caduca pronto',
+    emptyBody: 'Aquí verás lo que caduca en los próximos días y lo que ya ha caducado.',
+    statusExpired: 'Caducado',
+    statusSoon: 'Caduca pronto',
+    statusOk: 'En buen estado',
   },
   db: {
     loading: 'Preparando tus datos…',

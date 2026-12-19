@@ -1,0 +1,1982 @@
+[
+  {
+    "name": "Leche entera",
+    "normalizedName": "leche entera",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Leche semidesnatada",
+    "normalizedName": "leche semidesnatada",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Leche desnatada",
+    "normalizedName": "leche desnatada",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Leche sin lactosa",
+    "normalizedName": "leche sin lactosa",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Leche de avena",
+    "normalizedName": "leche de avena",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Leche de soja",
+    "normalizedName": "leche de soja",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Leche de almendras",
+    "normalizedName": "leche de almendras",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Yogur natural",
+    "normalizedName": "yogur natural",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 21,
+    "freezable": false
+  },
+  {
+    "name": "Yogur de sabores",
+    "normalizedName": "yogur de sabores",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 21,
+    "freezable": false
+  },
+  {
+    "name": "Yogur griego",
+    "normalizedName": "yogur griego",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 21,
+    "freezable": false
+  },
+  {
+    "name": "Queso fresco",
+    "normalizedName": "queso fresco",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Queso rallado",
+    "normalizedName": "queso rallado",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 30,
+    "freezable": true
+  },
+  {
+    "name": "Queso curado",
+    "normalizedName": "queso curado",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 60,
+    "freezable": true
+  },
+  {
+    "name": "Queso semicurado",
+    "normalizedName": "queso semicurado",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 45,
+    "freezable": true
+  },
+  {
+    "name": "Queso en lonchas",
+    "normalizedName": "queso en lonchas",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 30,
+    "freezable": true
+  },
+  {
+    "name": "Queso mozzarella",
+    "normalizedName": "queso mozzarella",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 14,
+    "freezable": true
+  },
+  {
+    "name": "Queso de cabra",
+    "normalizedName": "queso de cabra",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 21,
+    "freezable": true
+  },
+  {
+    "name": "Requesón",
+    "normalizedName": "requeson",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Nata para cocinar",
+    "normalizedName": "nata para cocinar",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "ml",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Nata para montar",
+    "normalizedName": "nata para montar",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "ml",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Mantequilla",
+    "normalizedName": "mantequilla",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 60,
+    "freezable": true
+  },
+  {
+    "name": "Margarina",
+    "normalizedName": "margarina",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 60,
+    "freezable": false
+  },
+  {
+    "name": "Natillas",
+    "normalizedName": "natillas",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Flan",
+    "normalizedName": "flan",
+    "category": "dairy",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Huevos",
+    "normalizedName": "huevos",
+    "category": "eggs",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 28,
+    "freezable": false
+  },
+  {
+    "name": "Pollo entero",
+    "normalizedName": "pollo entero",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Pechuga de pollo",
+    "normalizedName": "pechuga de pollo",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Muslos de pollo",
+    "normalizedName": "muslos de pollo",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Alitas de pollo",
+    "normalizedName": "alitas de pollo",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Pavo en filetes",
+    "normalizedName": "pavo en filetes",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Ternera en filetes",
+    "normalizedName": "ternera en filetes",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Carne picada de ternera",
+    "normalizedName": "carne picada de ternera",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Carne picada mixta",
+    "normalizedName": "carne picada mixta",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Hamburguesas de ternera",
+    "normalizedName": "hamburguesas de ternera",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Chuletas de cerdo",
+    "normalizedName": "chuletas de cerdo",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Lomo de cerdo",
+    "normalizedName": "lomo de cerdo",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Costillas de cerdo",
+    "normalizedName": "costillas de cerdo",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Salchichas frescas",
+    "normalizedName": "salchichas frescas",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 4,
+    "freezable": true
+  },
+  {
+    "name": "Chorizo fresco",
+    "normalizedName": "chorizo fresco",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Cordero",
+    "normalizedName": "cordero",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Conejo",
+    "normalizedName": "conejo",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Jamón serrano",
+    "normalizedName": "jamon serrano",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 30,
+    "freezable": true
+  },
+  {
+    "name": "Jamón cocido",
+    "normalizedName": "jamon cocido",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": true
+  },
+  {
+    "name": "Pavo en lonchas",
+    "normalizedName": "pavo en lonchas",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": true
+  },
+  {
+    "name": "Chorizo curado",
+    "normalizedName": "chorizo curado",
+    "category": "meat",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 60,
+    "freezable": false
+  },
+  {
+    "name": "Salchichón",
+    "normalizedName": "salchichon",
+    "category": "meat",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 60,
+    "freezable": false
+  },
+  {
+    "name": "Lomo embuchado",
+    "normalizedName": "lomo embuchado",
+    "category": "meat",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 60,
+    "freezable": false
+  },
+  {
+    "name": "Bacon",
+    "normalizedName": "bacon",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 10,
+    "freezable": true
+  },
+  {
+    "name": "Mortadela",
+    "normalizedName": "mortadela",
+    "category": "meat",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Salmón",
+    "normalizedName": "salmon",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Merluza",
+    "normalizedName": "merluza",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Bacalao",
+    "normalizedName": "bacalao",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Lubina",
+    "normalizedName": "lubina",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Dorada",
+    "normalizedName": "dorada",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Gambas",
+    "normalizedName": "gambas",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Calamares",
+    "normalizedName": "calamares",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Mejillones",
+    "normalizedName": "mejillones",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": false
+  },
+  {
+    "name": "Atún fresco",
+    "normalizedName": "atun fresco",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Sardinas",
+    "normalizedName": "sardinas",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Salmón ahumado",
+    "normalizedName": "salmon ahumado",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 14,
+    "freezable": true
+  },
+  {
+    "name": "Surimi",
+    "normalizedName": "surimi",
+    "category": "fish",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 21,
+    "freezable": true
+  },
+  {
+    "name": "Tomate",
+    "normalizedName": "tomate",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Tomate cherry",
+    "normalizedName": "tomate cherry",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Lechuga",
+    "normalizedName": "lechuga",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Canónigos",
+    "normalizedName": "canonigos",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": false
+  },
+  {
+    "name": "Espinacas",
+    "normalizedName": "espinacas",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": true
+  },
+  {
+    "name": "Rúcula",
+    "normalizedName": "rucula",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": false
+  },
+  {
+    "name": "Cebolla",
+    "normalizedName": "cebolla",
+    "category": "vegetables",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 30,
+    "freezable": false
+  },
+  {
+    "name": "Cebolleta",
+    "normalizedName": "cebolleta",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Ajo",
+    "normalizedName": "ajo",
+    "category": "vegetables",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 45,
+    "freezable": false
+  },
+  {
+    "name": "Patata",
+    "normalizedName": "patata",
+    "category": "vegetables",
+    "defaultZone": "pantry",
+    "defaultUnit": "kg",
+    "shelfLifeDays": 30,
+    "freezable": false
+  },
+  {
+    "name": "Zanahoria",
+    "normalizedName": "zanahoria",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 21,
+    "freezable": false
+  },
+  {
+    "name": "Pimiento rojo",
+    "normalizedName": "pimiento rojo",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Pimiento verde",
+    "normalizedName": "pimiento verde",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Calabacín",
+    "normalizedName": "calabacin",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 10,
+    "freezable": true
+  },
+  {
+    "name": "Berenjena",
+    "normalizedName": "berenjena",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Pepino",
+    "normalizedName": "pepino",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Brócoli",
+    "normalizedName": "brocoli",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Coliflor",
+    "normalizedName": "coliflor",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Judías verdes",
+    "normalizedName": "judias verdes",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Champiñones",
+    "normalizedName": "champinones",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Setas",
+    "normalizedName": "setas",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": false
+  },
+  {
+    "name": "Calabaza",
+    "normalizedName": "calabaza",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 14,
+    "freezable": true
+  },
+  {
+    "name": "Puerro",
+    "normalizedName": "puerro",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Apio",
+    "normalizedName": "apio",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Remolacha",
+    "normalizedName": "remolacha",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Maíz dulce",
+    "normalizedName": "maiz dulce",
+    "category": "vegetables",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Espárragos",
+    "normalizedName": "esparragos",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": false
+  },
+  {
+    "name": "Alcachofas",
+    "normalizedName": "alcachofas",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Col",
+    "normalizedName": "col",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Acelgas",
+    "normalizedName": "acelgas",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": true
+  },
+  {
+    "name": "Perejil",
+    "normalizedName": "perejil",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Cilantro",
+    "normalizedName": "cilantro",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Albahaca",
+    "normalizedName": "albahaca",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Jengibre",
+    "normalizedName": "jengibre",
+    "category": "vegetables",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 21,
+    "freezable": true
+  },
+  {
+    "name": "Plátano",
+    "normalizedName": "platano",
+    "category": "fruit",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Manzana",
+    "normalizedName": "manzana",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 21,
+    "freezable": false
+  },
+  {
+    "name": "Pera",
+    "normalizedName": "pera",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Naranja",
+    "normalizedName": "naranja",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 21,
+    "freezable": false
+  },
+  {
+    "name": "Mandarina",
+    "normalizedName": "mandarina",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Limón",
+    "normalizedName": "limon",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 21,
+    "freezable": false
+  },
+  {
+    "name": "Lima",
+    "normalizedName": "lima",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Fresas",
+    "normalizedName": "fresas",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": true
+  },
+  {
+    "name": "Uvas",
+    "normalizedName": "uvas",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Melón",
+    "normalizedName": "melon",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Sandía",
+    "normalizedName": "sandia",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Piña",
+    "normalizedName": "pina",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 5,
+    "freezable": false
+  },
+  {
+    "name": "Kiwi",
+    "normalizedName": "kiwi",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Aguacate",
+    "normalizedName": "aguacate",
+    "category": "fruit",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 5,
+    "freezable": false
+  },
+  {
+    "name": "Melocotón",
+    "normalizedName": "melocoton",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Nectarina",
+    "normalizedName": "nectarina",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Cerezas",
+    "normalizedName": "cerezas",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": false
+  },
+  {
+    "name": "Arándanos",
+    "normalizedName": "arandanos",
+    "category": "fruit",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Mango",
+    "normalizedName": "mango",
+    "category": "fruit",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 5,
+    "freezable": true
+  },
+  {
+    "name": "Pan de molde",
+    "normalizedName": "pan de molde",
+    "category": "bakery",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 10,
+    "freezable": true
+  },
+  {
+    "name": "Pan de barra",
+    "normalizedName": "pan de barra",
+    "category": "bakery",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 2,
+    "freezable": true
+  },
+  {
+    "name": "Pan integral",
+    "normalizedName": "pan integral",
+    "category": "bakery",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 5,
+    "freezable": true
+  },
+  {
+    "name": "Pan rallado",
+    "normalizedName": "pan rallado",
+    "category": "bakery",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Tortillas de trigo",
+    "normalizedName": "tortillas de trigo",
+    "category": "bakery",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 21,
+    "freezable": true
+  },
+  {
+    "name": "Croissants",
+    "normalizedName": "croissants",
+    "category": "bakery",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 4,
+    "freezable": true
+  },
+  {
+    "name": "Magdalenas",
+    "normalizedName": "magdalenas",
+    "category": "bakery",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 14,
+    "freezable": false
+  },
+  {
+    "name": "Galletas",
+    "normalizedName": "galletas",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Cereales de desayuno",
+    "normalizedName": "cereales de desayuno",
+    "category": "grains",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Copos de avena",
+    "normalizedName": "copos de avena",
+    "category": "grains",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Harina de trigo",
+    "normalizedName": "harina de trigo",
+    "category": "grains",
+    "defaultZone": "pantry",
+    "defaultUnit": "kg",
+    "shelfLifeDays": 240,
+    "freezable": false
+  },
+  {
+    "name": "Harina de maíz",
+    "normalizedName": "harina de maiz",
+    "category": "grains",
+    "defaultZone": "pantry",
+    "defaultUnit": "kg",
+    "shelfLifeDays": 240,
+    "freezable": false
+  },
+  {
+    "name": "Levadura",
+    "normalizedName": "levadura",
+    "category": "grains",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Arroz",
+    "normalizedName": "arroz",
+    "category": "pasta_rice",
+    "defaultZone": "pantry",
+    "defaultUnit": "kg",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Arroz integral",
+    "normalizedName": "arroz integral",
+    "category": "pasta_rice",
+    "defaultZone": "pantry",
+    "defaultUnit": "kg",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Arroz bomba",
+    "normalizedName": "arroz bomba",
+    "category": "pasta_rice",
+    "defaultZone": "pantry",
+    "defaultUnit": "kg",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Espaguetis",
+    "normalizedName": "espaguetis",
+    "category": "pasta_rice",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Macarrones",
+    "normalizedName": "macarrones",
+    "category": "pasta_rice",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Fideos",
+    "normalizedName": "fideos",
+    "category": "pasta_rice",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Lasaña (placas)",
+    "normalizedName": "lasana placas",
+    "category": "pasta_rice",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Cuscús",
+    "normalizedName": "cuscus",
+    "category": "pasta_rice",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Pasta fresca",
+    "normalizedName": "pasta fresca",
+    "category": "pasta_rice",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 10,
+    "freezable": true
+  },
+  {
+    "name": "Lentejas",
+    "normalizedName": "lentejas",
+    "category": "legumes",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Garbanzos",
+    "normalizedName": "garbanzos",
+    "category": "legumes",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Alubias blancas",
+    "normalizedName": "alubias blancas",
+    "category": "legumes",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Garbanzos cocidos (bote)",
+    "normalizedName": "garbanzos cocidos bote",
+    "category": "legumes",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Lentejas cocidas (bote)",
+    "normalizedName": "lentejas cocidas bote",
+    "category": "legumes",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Alubias cocidas (bote)",
+    "normalizedName": "alubias cocidas bote",
+    "category": "legumes",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Atún en lata",
+    "normalizedName": "atun en lata",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 1080,
+    "freezable": false
+  },
+  {
+    "name": "Sardinas en lata",
+    "normalizedName": "sardinas en lata",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 1080,
+    "freezable": false
+  },
+  {
+    "name": "Caballa en lata",
+    "normalizedName": "caballa en lata",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 1080,
+    "freezable": false
+  },
+  {
+    "name": "Mejillones en lata",
+    "normalizedName": "mejillones en lata",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 1080,
+    "freezable": false
+  },
+  {
+    "name": "Tomate frito",
+    "normalizedName": "tomate frito",
+    "category": "sauces",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Tomate triturado",
+    "normalizedName": "tomate triturado",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Tomate natural entero",
+    "normalizedName": "tomate natural entero",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Pimientos del piquillo",
+    "normalizedName": "pimientos del piquillo",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Aceitunas",
+    "normalizedName": "aceitunas",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Pepinillos",
+    "normalizedName": "pepinillos",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Maíz en lata",
+    "normalizedName": "maiz en lata",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 1080,
+    "freezable": false
+  },
+  {
+    "name": "Melocotón en almíbar",
+    "normalizedName": "melocoton en almibar",
+    "category": "canned",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Mayonesa",
+    "normalizedName": "mayonesa",
+    "category": "sauces",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 90,
+    "freezable": false
+  },
+  {
+    "name": "Ketchup",
+    "normalizedName": "ketchup",
+    "category": "sauces",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Mostaza",
+    "normalizedName": "mostaza",
+    "category": "sauces",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Salsa de soja",
+    "normalizedName": "salsa de soja",
+    "category": "sauces",
+    "defaultZone": "pantry",
+    "defaultUnit": "ml",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Salsa barbacoa",
+    "normalizedName": "salsa barbacoa",
+    "category": "sauces",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Salsa de tomate",
+    "normalizedName": "salsa de tomate",
+    "category": "sauces",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 30,
+    "freezable": true
+  },
+  {
+    "name": "Pesto",
+    "normalizedName": "pesto",
+    "category": "sauces",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 21,
+    "freezable": true
+  },
+  {
+    "name": "Vinagre",
+    "normalizedName": "vinagre",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "ml",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Aceite de oliva",
+    "normalizedName": "aceite de oliva",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Aceite de girasol",
+    "normalizedName": "aceite de girasol",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Sal",
+    "normalizedName": "sal",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "kg",
+    "shelfLifeDays": 1800,
+    "freezable": false
+  },
+  {
+    "name": "Azúcar",
+    "normalizedName": "azucar",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "kg",
+    "shelfLifeDays": 1800,
+    "freezable": false
+  },
+  {
+    "name": "Pimienta negra",
+    "normalizedName": "pimienta negra",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Pimentón",
+    "normalizedName": "pimenton",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Orégano",
+    "normalizedName": "oregano",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Comino",
+    "normalizedName": "comino",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Canela",
+    "normalizedName": "canela",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Cubitos de caldo",
+    "normalizedName": "cubitos de caldo",
+    "category": "oils_spices",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Caldo de pollo",
+    "normalizedName": "caldo de pollo",
+    "category": "sauces",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Caldo de verduras",
+    "normalizedName": "caldo de verduras",
+    "category": "sauces",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Miel",
+    "normalizedName": "miel",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 1080,
+    "freezable": false
+  },
+  {
+    "name": "Mermelada",
+    "normalizedName": "mermelada",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Crema de cacao",
+    "normalizedName": "crema de cacao",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Chocolate negro",
+    "normalizedName": "chocolate negro",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Chocolate con leche",
+    "normalizedName": "chocolate con leche",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Cacao en polvo",
+    "normalizedName": "cacao en polvo",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Patatas fritas de bolsa",
+    "normalizedName": "patatas fritas de bolsa",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 120,
+    "freezable": false
+  },
+  {
+    "name": "Frutos secos",
+    "normalizedName": "frutos secos",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Almendras",
+    "normalizedName": "almendras",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 240,
+    "freezable": false
+  },
+  {
+    "name": "Nueces",
+    "normalizedName": "nueces",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 240,
+    "freezable": false
+  },
+  {
+    "name": "Cacahuetes",
+    "normalizedName": "cacahuetes",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 240,
+    "freezable": false
+  },
+  {
+    "name": "Pasas",
+    "normalizedName": "pasas",
+    "category": "snacks_sweets",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Agua",
+    "normalizedName": "agua",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Agua con gas",
+    "normalizedName": "agua con gas",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Zumo de naranja",
+    "normalizedName": "zumo de naranja",
+    "category": "drinks",
+    "defaultZone": "fridge",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": false
+  },
+  {
+    "name": "Zumo de piña",
+    "normalizedName": "zumo de pina",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Refresco de cola",
+    "normalizedName": "refresco de cola",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 240,
+    "freezable": false
+  },
+  {
+    "name": "Refresco de limón",
+    "normalizedName": "refresco de limon",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 240,
+    "freezable": false
+  },
+  {
+    "name": "Cerveza",
+    "normalizedName": "cerveza",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 240,
+    "freezable": false
+  },
+  {
+    "name": "Vino tinto",
+    "normalizedName": "vino tinto",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "l",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Vino blanco",
+    "normalizedName": "vino blanco",
+    "category": "drinks",
+    "defaultZone": "fridge",
+    "defaultUnit": "l",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Café molido",
+    "normalizedName": "cafe molido",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Café en cápsulas",
+    "normalizedName": "cafe en capsulas",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Té e infusiones",
+    "normalizedName": "te e infusiones",
+    "category": "drinks",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 720,
+    "freezable": false
+  },
+  {
+    "name": "Pizza congelada",
+    "normalizedName": "pizza congelada",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Croquetas congeladas",
+    "normalizedName": "croquetas congeladas",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Verduras congeladas",
+    "normalizedName": "verduras congeladas",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Guisantes congelados",
+    "normalizedName": "guisantes congelados",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Patatas fritas congeladas",
+    "normalizedName": "patatas fritas congeladas",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Helado",
+    "normalizedName": "helado",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Merluza congelada",
+    "normalizedName": "merluza congelada",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Gambas congeladas",
+    "normalizedName": "gambas congeladas",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "g",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Empanadillas congeladas",
+    "normalizedName": "empanadillas congeladas",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Nuggets de pollo",
+    "normalizedName": "nuggets de pollo",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Varitas de merluza",
+    "normalizedName": "varitas de merluza",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 180,
+    "freezable": false
+  },
+  {
+    "name": "Fruta congelada",
+    "normalizedName": "fruta congelada",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Hielo",
+    "normalizedName": "hielo",
+    "category": "frozen",
+    "defaultZone": "freezer",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 365,
+    "freezable": false
+  },
+  {
+    "name": "Lasaña preparada",
+    "normalizedName": "lasana preparada",
+    "category": "ready_meals",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 5,
+    "freezable": true
+  },
+  {
+    "name": "Tortilla de patata",
+    "normalizedName": "tortilla de patata",
+    "category": "ready_meals",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 4,
+    "freezable": true
+  },
+  {
+    "name": "Gazpacho",
+    "normalizedName": "gazpacho",
+    "category": "ready_meals",
+    "defaultZone": "fridge",
+    "defaultUnit": "l",
+    "shelfLifeDays": 7,
+    "freezable": true
+  },
+  {
+    "name": "Hummus",
+    "normalizedName": "hummus",
+    "category": "ready_meals",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 10,
+    "freezable": false
+  },
+  {
+    "name": "Ensalada preparada",
+    "normalizedName": "ensalada preparada",
+    "category": "ready_meals",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 5,
+    "freezable": false
+  },
+  {
+    "name": "Sopa de sobre",
+    "normalizedName": "sopa de sobre",
+    "category": "ready_meals",
+    "defaultZone": "pantry",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 540,
+    "freezable": false
+  },
+  {
+    "name": "Pollo asado",
+    "normalizedName": "pollo asado",
+    "category": "ready_meals",
+    "defaultZone": "fridge",
+    "defaultUnit": "ud",
+    "shelfLifeDays": 3,
+    "freezable": true
+  },
+  {
+    "name": "Tofu",
+    "normalizedName": "tofu",
+    "category": "other",
+    "defaultZone": "fridge",
+    "defaultUnit": "g",
+    "shelfLifeDays": 10,
+    "freezable": true
+  },
+  {
+    "name": "Levadura nutricional",
+    "normalizedName": "levadura nutricional",
+    "category": "other",
+    "defaultZone": "pantry",
+    "defaultUnit": "g",
+    "shelfLifeDays": 365,
+    "freezable": false
+  }
+]

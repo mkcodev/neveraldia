@@ -9,6 +9,7 @@ import {
   type StockEntry,
 } from '@/lib/recipes/match';
 import { recipesSchema, type Recipe } from '@/lib/recipes/schema';
+import { suggestPurchases } from '@/lib/reverse-shopping';
 import { cookedRecipes } from '../schema';
 import type { AppDb } from '../types';
 import { defaultContext, type RepoContext } from './context';
@@ -84,4 +85,9 @@ export function listCooked(db: AppDb, limit = 20) {
     .orderBy(desc(cookedRecipes.cookedAt))
     .limit(limit)
     .all();
+}
+
+/** Purchase suggestions from the recipes that are a few ingredients away. */
+export function reverseSuggestions(db: AppDb, today: string, recipes: Recipe[] = loadRecipes()) {
+  return suggestPurchases(recipes, loadStock(db), { today });
 }

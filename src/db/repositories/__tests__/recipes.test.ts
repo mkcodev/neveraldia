@@ -3,7 +3,14 @@
  */
 import { history } from '../../schema';
 import { ApplyError } from '../quick';
-import { cookRecipe, listCooked, listRecipeMatches, loadRecipes, loadStock } from '../recipes';
+import {
+  cookRecipe,
+  listCooked,
+  listRecipeMatches,
+  loadRecipes,
+  loadStock,
+  reverseSuggestions,
+} from '../recipes';
 import { findOrCreateProduct } from '../products';
 import { addBatch, listLiveBatches } from '../stock';
 import { createTestDb, testContext } from '../../test-utils';
@@ -94,5 +101,21 @@ describe('recipes repository', () => {
     expect(listLiveBatches(db, chicken.id)[0].quantity).toBe(600);
     expect(db.select().from(history).all()).toHaveLength(before);
     expect(listCooked(db)).toHaveLength(0);
+  });
+});
+
+describe('reverseSuggestions', () => {
+  it('suggests what a nearly-cookable recipe still needs', () => {
+    const { db } = setup();
+    const withSalt: Recipe = {
+      ...recipe,
+      ingredients: [
+        ...recipe.ingredients,
+        { name: 'Sal', normalizedName: 'sal', quantity: 1, unit: 'g', optional: false },
+      ],
+    };
+    const out = reverseSuggestions(db, '2026-03-10', [withSalt]);
+    expect(out.suggestions.map((s) => s.name)).toEqual(['Sal']);
+    expect(out.alreadyHave).toEqual(['Arroz', 'Pollo']);
   });
 });

@@ -20,6 +20,8 @@ export type QuickItem = {
   quantity: number;
   unit: Unit;
   zone?: Zone;
+  /** Stored in history; defaults to `nl`. */
+  reason?: string;
 };
 
 export type ItemProblem = 'unknown_product' | 'insufficient' | 'invalid';
@@ -106,7 +108,7 @@ export function applyItems(
                 quantity: item.quantity,
                 unit: item.unit,
                 action: item.action,
-                reason: 'nl',
+                reason: item.reason ?? 'nl',
               },
               ctx,
             ).historyIds,

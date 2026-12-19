@@ -153,3 +153,16 @@ export const settings = sqliteTable('settings', {
   value: text('value').notNull(),
   updatedAt: integer('updated_at').notNull(),
 });
+
+/** Log of cooked recipes (the recipes themselves live in `src/data/recipes.json`). */
+export const cookedRecipes = sqliteTable(
+  'cooked_recipes',
+  {
+    ...baseColumns,
+    recipeId: text('recipe_id').notNull(),
+    recipeName: text('recipe_name').notNull(),
+    servings: integer('servings').notNull(),
+    cookedAt: integer('cooked_at').notNull(),
+  },
+  (t) => [index('cooked_recipes_cooked_at_idx').on(t.cookedAt)],
+);

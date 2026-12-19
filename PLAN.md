@@ -4,7 +4,7 @@ App móvil (Android primero) para controlar nevera, congelador y despensa: stock
 
 Diferenciales: (1) alta/baja rapidísima con lenguaje natural; (2) **compra inversa**: la lista sale de lo que ya tengo.
 
-Estado: **plan aprobado** (con los cambios del 15 dic). Fase 0a hecha y verificada en local (falta probarla en el móvil, que es la 0b). Siguiente: fase 0b.
+Estado: plan aprobado. Fases 0a, 0b (sin CI ni build, ver FLUJO), 1, 2, 3, 4, 5 y 6 mergeadas; siguen 7, 8 y 9. Nada probado aún en el móvil.
 
 ## Decisiones tomadas
 

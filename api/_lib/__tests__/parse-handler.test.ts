@@ -4,6 +4,7 @@
 import { GeminiError, type GeminiCall } from '../gemini';
 import { checkLimits, MemoryStore, UpstashStore } from '../limits';
 import { handleParse, type ParseDeps } from '../parse-handler';
+import { handleSuggest } from '../suggest-handler';
 
 const NOW = new Date('2026-03-10T10:00:00Z');
 const goodOutput = JSON.stringify({
@@ -140,5 +141,39 @@ describe('stores', () => {
       ok: false,
       scope: 'device',
     });
+  });
+});
+
+describe('handleSuggest', () => {
+  const body = { deviceId: 'device-12345', names: ['leche', 'huevos'] };
+  const output = JSON.stringify({
+    ideas: [{ title: 'Tortilla', uses: ['huevos'], summary: 'Una tortilla rápida.' }],
+  });
+  const { handleSuggest } = jest.requireActual(
+    '../suggest-handler',
+  ) as typeof import('../suggest-handler');
+
+  it('returns validated ideas and sends only the names', async () => {
+    const gemini = jest.fn().mockResolvedValue(output);
+    const res = await handleSuggest(post(body), deps({}, gemini as unknown as GeminiCall));
+    expect(res.status).toBe(200);
+    expect((await res.json()).ideas).toHaveLength(1);
+    expect(JSON.parse(gemini.mock.calls[0][0].user)).toEqual({ names: ['leche', 'huevos'] });
+  });
+  it.each([
+    ['no names', { ...body, names: [] }],
+    ['too many names', { ...body, names: Array.from({ length: 16 }, (_, i) => `n${i}`) }],
+    ['short device id', { ...body, deviceId: 'x' }],
+  ])('rejects %s', async (_n, b) => {
+    expect((await handleSuggest(post(b), deps())).status).toBe(400);
+  });
+  it('shares the per-device quota and rejects invalid model output', async () => {
+    const d = deps({}, jest.fn().mockResolvedValue(output) as unknown as GeminiCall);
+    for (let i = 0; i < 3; i++) await handleSuggest(post(body), d);
+    expect((await handleSuggest(post(body), d)).status).toBe(429);
+    const bad = jest.fn().mockResolvedValue(JSON.stringify({ ideas: [{ title: '' }] }));
+    expect((await handleSuggest(post(body), deps({}, bad as unknown as GeminiCall))).status).toBe(
+      502,
+    );
   });
 });

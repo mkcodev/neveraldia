@@ -11,6 +11,7 @@ import { ThemedView } from '@/components/themed-view';
 import { db } from '@/db/client';
 import { CATEGORIES, UNITS, ZONES, type Category, type Unit, type Zone } from '@/db/enums';
 import { attachBarcode, findOrCreateProduct, searchProducts } from '@/db/repositories/products';
+import { setMinStock } from '@/db/repositories/shopping';
 import { addBatch } from '@/db/repositories/stock';
 import { products as productsTable } from '@/db/schema';
 import { useTheme } from '@/hooks/use-theme';
@@ -51,6 +52,9 @@ export default function AddProductScreen() {
   const [quantity, setQuantity] = useState(params.quantity ?? '1');
   const [unit, setUnit] = useState<Unit>(paramUnit ?? known?.defaultUnit ?? 'ud');
   const [zone, setZone] = useState<Zone>(known?.defaultZone ?? 'fridge');
+  const [minStock, setMinStockText] = useState(
+    known?.minStock ? String(known.minStock).replace('.', ',') : '',
+  );
   const [expiresAt, setExpiresAt] = useState(
     known?.shelfLifeDays ? addDays(toDateString(new Date()), known.shelfLifeDays) : '',
   );
@@ -66,6 +70,7 @@ export default function AddProductScreen() {
   }, [name, selected]);
 
   const pick = (p: Product) => {
+    setMinStockText(p.minStock ? String(p.minStock).replace('.', ',') : '');
     setSelected(p);
     setName(p.name);
     setUnit(p.defaultUnit);
@@ -80,6 +85,8 @@ export default function AddProductScreen() {
     if (!(qty > 0) || !Number.isFinite(qty)) next.quantity = t.add.errors.quantity;
     const date = expiresAt.trim();
     if (date && !isValidDateString(date)) next.date = t.add.errors.date;
+    const min = minStock.trim() ? Number(minStock.replace(',', '.')) : null;
+    if (min !== null && !(min > 0)) next.quantity = t.add.errors.quantity;
     if (Object.keys(next).length) {
       setErrors(next);
       return;
@@ -96,6 +103,7 @@ export default function AddProductScreen() {
               barcode,
             });
       if (barcode) attachBarcode(db, product.id, barcode);
+      if (min !== null || selected?.minStock) setMinStock(db, product.id, min);
       addBatch(db, { productId: product.id, quantity: qty, unit, zone, expiresAt: date || null });
       void rescheduleExpiryNotifications();
       router.back();
@@ -198,6 +206,17 @@ export default function AddProductScreen() {
             {errors.date ? (
               <ThemedText accessibilityRole="alert">⚠ {errors.date}</ThemedText>
             ) : null}
+          </View>
+
+          <View style={styles.field}>
+            <ThemedText type="smallBold">{t.add.minStock}</ThemedText>
+            <TextInput
+              value={minStock}
+              onChangeText={setMinStockText}
+              keyboardType="decimal-pad"
+              accessibilityLabel={t.add.minStock}
+              style={fieldStyle}
+            />
           </View>
 
           {errors.save ? <ThemedText accessibilityRole="alert">⚠ {errors.save}</ThemedText> : null}

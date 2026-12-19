@@ -135,6 +135,45 @@ export function consume(
   });
 }
 
+/** Takes `quantity` (default: all of it) out of one specific batch and logs it. */
+export function consumeBatch(
+  db: AppDb,
+  input: { batchId: string; quantity?: number; action: 'consumed' | 'thrown'; reason?: string },
+  ctx: RepoContext = defaultContext,
+) {
+  return db.transaction((tx) => {
+    const batch = tx.select().from(stockBatches).where(eq(stockBatches.id, input.batchId)).get();
+    if (!batch || batch.deletedAt !== null) throw new StockError('Unknown batch');
+    const qty = input.quantity ?? batch.quantity;
+    if (!(qty > 0) || qty > batch.quantity + 1e-9) throw new StockError('Invalid quantity');
+    const product = productOrThrow(tx, batch.productId);
+    const now = ctx.now();
+    const remaining = Math.max(0, batch.quantity - qty);
+    tx.update(stockBatches)
+      .set({ quantity: remaining, updatedAt: now, deletedAt: remaining === 0 ? now : null })
+      .where(eq(stockBatches.id, batch.id))
+      .run();
+    const id = ctx.uuid();
+    tx.insert(history)
+      .values({
+        id,
+        createdAt: now,
+        updatedAt: now,
+        productId: product.id,
+        batchId: batch.id,
+        productName: product.name,
+        action: input.action,
+        quantity: qty,
+        unit: batch.unit,
+        price: batch.unitPrice != null ? batch.unitPrice * qty : null,
+        reason: input.reason ?? 'manual',
+        occurredAt: now,
+      })
+      .run();
+    return { historyIds: [id] };
+  });
+}
+
 /**
  * Moves (part of) a batch to the freezer. Logs `frozen` on the source batch and `added`
  * (reason `freeze`) on the new freezer batch; undo both with `undoMany`.

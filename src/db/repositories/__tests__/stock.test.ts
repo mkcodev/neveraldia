@@ -4,7 +4,15 @@
 import { eq } from 'drizzle-orm';
 
 import { history, products } from '../../schema';
-import { addBatch, consume, freezeBatch, listLiveBatches, StockError, undoMany } from '../stock';
+import {
+  addBatch,
+  consume,
+  consumeBatch,
+  freezeBatch,
+  listLiveBatches,
+  StockError,
+  undoMany,
+} from '../stock';
 import { createTestDb, testContext } from '../../test-utils';
 
 function setup() {
@@ -159,5 +167,40 @@ describe('freezeBatch', () => {
     );
     undoMany(db, historyIds, ctx);
     expect(listLiveBatches(db, 'milk').map((b) => [b.zone, b.quantity])).toEqual([['fridge', 4]]);
+  });
+});
+
+describe('consumeBatch', () => {
+  it('takes the whole batch by default and undo restores it', () => {
+    const { db, ctx } = setup();
+    addBatch(
+      db,
+      { productId: 'milk', quantity: 2, unit: 'ud', zone: 'fridge', expiresAt: '2026-01-05' },
+      ctx,
+    );
+    const { batchId } = addBatch(
+      db,
+      { productId: 'milk', quantity: 5, unit: 'ud', zone: 'fridge', expiresAt: '2026-02-01' },
+      ctx,
+    );
+    const { historyIds } = consumeBatch(db, { batchId, action: 'thrown' }, ctx);
+    expect(total(db)).toBe(2);
+    undoMany(db, historyIds, ctx);
+    expect(total(db)).toBe(7);
+  });
+  it('rejects quantities above the batch and unknown batches', () => {
+    const { db, ctx } = setup();
+    const { batchId } = addBatch(
+      db,
+      { productId: 'milk', quantity: 2, unit: 'ud', zone: 'fridge' },
+      ctx,
+    );
+    expect(() => consumeBatch(db, { batchId, quantity: 3, action: 'consumed' }, ctx)).toThrow(
+      StockError,
+    );
+    expect(() => consumeBatch(db, { batchId: 'nope', action: 'consumed' }, ctx)).toThrow(
+      StockError,
+    );
+    expect(total(db)).toBe(2);
   });
 });

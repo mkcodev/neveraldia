@@ -263,6 +263,27 @@ export const es = {
     advanceBody: 'Cuántos días antes de que caduque un producto quieres que te avisemos.',
     advanceOption: (days: number) => (days === 1 ? '1 día antes' : `${days} días antes`),
     saveError: 'No se pudo guardar el ajuste.',
+    backupTitle: 'Copia de seguridad',
+    backupBody:
+      'Exporta tus datos a un texto que puedes guardar o enviarte. Importarlo sustituye todo lo que tienes ahora.',
+    export: 'Exportar copia',
+    exportError: 'No se pudo exportar la copia.',
+    importTitle: 'Importar copia',
+    importPlaceholder: 'Pega aquí el texto de la copia',
+    importLabel: 'Texto de la copia de seguridad',
+    importAction: 'Importar',
+    importConfirmTitle: '¿Sustituir tus datos?',
+    importConfirmBody:
+      'Se borrará lo que tienes ahora y se restaurará la copia. No se puede deshacer.',
+    importConfirm: 'Sustituir',
+    importCancel: 'Cancelar',
+    importDone: (rows: number) => `Copia restaurada (${rows} registros).`,
+    importErrors: {
+      invalid_json: 'El texto no es una copia válida.',
+      invalid_format: 'La copia no tiene el formato esperado. No se ha cambiado nada.',
+      unsupported_version: 'La copia es de otra versión de la app. No se ha cambiado nada.',
+      unknown: 'No se pudo restaurar. No se ha cambiado nada.',
+    },
     permissionDenied:
       'Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir avisos.',
   },

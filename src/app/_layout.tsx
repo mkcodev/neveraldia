@@ -11,9 +11,11 @@ import { ThemedView } from '@/components/themed-view';
 import { db } from '@/db/client';
 import { seedProducts } from '@/db/repositories/seed';
 import { t } from '@/i18n/es';
+import { configureNotifications, rescheduleExpiryNotifications } from '@/notifications';
 import { Spacing } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
+configureNotifications();
 
 /** Seeds the catalogue once (lazy initial state) before rendering the app. */
 function SeededApp({ onSettled }: { onSettled: (ok: boolean) => void }) {
@@ -28,6 +30,7 @@ function SeededApp({ onSettled }: { onSettled: (ok: boolean) => void }) {
 
   useEffect(() => {
     onSettled(ok);
+    if (ok) void rescheduleExpiryNotifications();
   }, [ok, onSettled]);
 
   if (!ok) return <ErrorView />;

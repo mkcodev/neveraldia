@@ -8,7 +8,7 @@ import type { InventoryEntry } from '@/db/repositories/inventory';
 import { consumeBatch, freezeBatch } from '@/db/repositories/stock';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { addDays } from '@/lib/dates';
+import { freezerExpiry } from '@/lib/freeze';
 import { expiryStatus, type ExpiryStatus } from '@/lib/expiry';
 import { Spacing } from '@/theme';
 
@@ -100,9 +100,7 @@ export function InventoryRow({ entry, today, run }: Props) {
                 () =>
                   freezeBatch(db, {
                     batchId: batch.id,
-                    expiresAt: product.shelfLifeDays
-                      ? addDays(today, Math.max(product.shelfLifeDays, 90))
-                      : null,
+                    expiresAt: freezerExpiry(product.shelfLifeDays, today),
                   }),
                 t.inventory.done.frozen,
               )

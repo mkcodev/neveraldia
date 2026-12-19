@@ -57,13 +57,11 @@ export function singularize(word: string): string {
 
 /** Candidate spellings of a name for matching against the catalogue (as typed, singular, plural). */
 export function nameVariants(name: string): string[] {
-  const words = name.split(' ');
-  const singular = words.map(singularize).join(' ');
-  const last = singular.split(' ');
-  const base = last[last.length - 1];
-  const plural = /[aeiou]$/.test(base) ? `${base}s` : `${base}es`;
-  const pluralName = [...last.slice(0, -1), plural].join(' ');
-  return [...new Set([name, singular, pluralName])];
+  const pluralize = (w: string) => (/[aeiou]$/.test(w) ? `${w}s` : `${w}es`);
+  const singular = name.split(' ').map(singularize);
+  const lastPlural = [...singular.slice(0, -1), pluralize(singular[singular.length - 1])].join(' ');
+  const allPlural = singular.map((w) => (w.length > 3 ? pluralize(w) : w)).join(' ');
+  return [...new Set([name, singular.join(' '), lastPlural, allPlural])];
 }
 
 /** Lowercases, strips accents, keeps decimal separators and splits the text into items. */

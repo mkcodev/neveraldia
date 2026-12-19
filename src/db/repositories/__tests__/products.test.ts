@@ -1,7 +1,12 @@
 /**
  * @jest-environment node
  */
-import { findOrCreateProduct, searchProducts } from '../products';
+import {
+  attachBarcode,
+  findOrCreateProduct,
+  findProductByBarcode,
+  searchProducts,
+} from '../products';
 import { addBatch } from '../stock';
 import { listInventory } from '../inventory';
 import { seedProducts } from '../seed';
@@ -69,5 +74,31 @@ describe('listInventory', () => {
     expect(listInventory(db, { zone: 'pantry' })).toHaveLength(1);
     expect(listInventory(db, { category: 'meat' }).map((e) => e.product.name)).toEqual(['Jamón']);
     expect(listInventory(db, { search: 'LECHE' })).toHaveLength(2);
+  });
+});
+
+describe('barcodes', () => {
+  it('stores the barcode on create and finds the product by it', () => {
+    const db = createTestDb();
+    const p = findOrCreateProduct(db, { name: 'Nutella', barcode: '3017620422003' }, testContext());
+    expect(findProductByBarcode(db, '3017620422003')?.id).toBe(p.id);
+    expect(findProductByBarcode(db, '5449000000996')).toBeNull();
+  });
+  it('attaches a barcode to an existing product without one', () => {
+    const db = createTestDb();
+    const ctx = testContext();
+    const p = findOrCreateProduct(db, { name: 'Leche' }, ctx);
+    findOrCreateProduct(db, { name: 'leche', barcode: '5449000000996' }, ctx);
+    expect(findProductByBarcode(db, '5449000000996')?.id).toBe(p.id);
+  });
+  it('never steals a barcode from another product', () => {
+    const db = createTestDb();
+    const ctx = testContext();
+    const a = findOrCreateProduct(db, { name: 'A', barcode: '3017620422003' }, ctx);
+    const b = findOrCreateProduct(db, { name: 'B' }, ctx);
+    expect(attachBarcode(db, b.id, '3017620422003', ctx)).toBe(false);
+    expect(findProductByBarcode(db, '3017620422003')?.id).toBe(a.id);
+    const c = findOrCreateProduct(db, { name: 'C', barcode: '3017620422003' }, ctx);
+    expect(c.barcode).toBeNull();
   });
 });

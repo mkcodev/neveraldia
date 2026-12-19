@@ -13,6 +13,7 @@ export type NewProduct = {
   defaultUnit?: Unit;
   freezable?: boolean;
   shelfLifeDays?: number | null;
+  barcode?: string | null;
 };
 
 /** Escapes LIKE wildcards so user input is matched literally. */
@@ -77,7 +78,16 @@ export function findOrCreateProduct(
     .where(eq(products.normalizedName, normalizedName))
     .get();
   if (existing) {
-    if (existing.deletedAt === null) return existing;
+    if (existing.deletedAt === null) {
+      if (
+        input.barcode &&
+        !existing.barcode &&
+        attachBarcode(db, existing.id, input.barcode, ctx)
+      ) {
+        return { ...existing, barcode: input.barcode };
+      }
+      return existing;
+    }
     const now = ctx.now();
     db.update(products)
       .set({ deletedAt: null, updatedAt: now })
@@ -99,5 +109,35 @@ export function findOrCreateProduct(
     shelfLifeDays: input.shelfLifeDays ?? null,
   } as const;
   db.insert(products).values(row).run();
+  if (input.barcode) attachBarcode(db, row.id, input.barcode, ctx);
   return db.select().from(products).where(eq(products.id, row.id)).get()!;
+}
+
+export function findProductByBarcode(db: AppDb, barcode: string) {
+  return (
+    db
+      .select()
+      .from(products)
+      .where(and(eq(products.barcode, barcode), isNull(products.deletedAt)))
+      .get() ?? null
+  );
+}
+
+/**
+ * Remembers a barcode on a product so the next scan works offline. Returns false (and changes
+ * nothing) when the barcode already belongs to a different product.
+ */
+export function attachBarcode(
+  db: AppDb,
+  productId: string,
+  barcode: string,
+  ctx: RepoContext = defaultContext,
+) {
+  const owner = db.select().from(products).where(eq(products.barcode, barcode)).get();
+  if (owner) return owner.id === productId;
+  db.update(products)
+    .set({ barcode, updatedAt: ctx.now() })
+    .where(eq(products.id, productId))
+    .run();
+  return true;
 }

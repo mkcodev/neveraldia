@@ -22,6 +22,7 @@ export const es = {
     searchPlaceholder: 'Buscar producto',
     searchLabel: 'Buscar en el inventario',
     add: 'Añadir producto',
+    scan: 'Escanear código',
     all: 'Todo',
     errorTitle: 'No se pudo cargar el inventario',
     errorBody: 'Vuelve a intentarlo. Tus datos no se han modificado.',
@@ -67,6 +68,24 @@ export const es = {
       date: 'La fecha no es válida. Usa el formato AAAA-MM-DD.',
       save: 'No se pudo guardar. Inténtalo de nuevo.',
     },
+  },
+  scan: {
+    title: 'Escanear código de barras',
+    permissionTitle: 'Necesitamos la cámara',
+    permissionBody:
+      'La cámara solo se usa para leer el código de barras del producto. No se guardan fotos ni vídeo.',
+    grant: 'Permitir cámara',
+    deniedBody:
+      'El permiso de cámara está desactivado. Actívalo en los ajustes del sistema o añade el producto a mano.',
+    hint: 'Apunta al código de barras del producto',
+    looking: 'Buscando producto…',
+    manual: 'Añadir a mano',
+    close: 'Cerrar',
+    retry: 'Escanear otro',
+    notFound: 'No hemos encontrado este producto. Puedes añadirlo a mano y recordaremos el código.',
+    offline: 'No se pudo consultar el catálogo (¿sin conexión?). Puedes añadirlo a mano.',
+    rateLimit: 'Demasiadas consultas seguidas. Espera unos segundos y vuelve a intentarlo.',
+    invalid: 'El código leído no es válido. Inténtalo de nuevo.',
   },
   zones: {
     fridge: 'Nevera',

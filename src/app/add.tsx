@@ -1,4 +1,5 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { eq } from 'drizzle-orm';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,28 +9,51 @@ import { Chip } from '@/components/chip';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { db } from '@/db/client';
-import { UNITS, ZONES, type Unit, type Zone } from '@/db/enums';
-import { findOrCreateProduct, searchProducts } from '@/db/repositories/products';
+import { CATEGORIES, UNITS, ZONES, type Category, type Unit, type Zone } from '@/db/enums';
+import { attachBarcode, findOrCreateProduct, searchProducts } from '@/db/repositories/products';
 import { addBatch } from '@/db/repositories/stock';
-import type { products } from '@/db/schema';
+import { products as productsTable } from '@/db/schema';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
 import { addDays, isValidDateString, toDateString } from '@/lib/dates';
 import { rescheduleExpiryNotifications } from '@/notifications';
 import { MaxContentWidth, MIN_TOUCH_TARGET, Spacing } from '@/theme';
 
-type Product = typeof products.$inferSelect;
+type Product = typeof productsTable.$inferSelect;
 type Errors = Partial<Record<'name' | 'quantity' | 'date' | 'save', string>>;
 
 export default function AddProductScreen() {
   const router = useRouter();
   const theme = useTheme();
-  const [name, setName] = useState('');
-  const [selected, setSelected] = useState<Product | null>(null);
-  const [quantity, setQuantity] = useState('1');
-  const [unit, setUnit] = useState<Unit>('ud');
-  const [zone, setZone] = useState<Zone>('fridge');
-  const [expiresAt, setExpiresAt] = useState('');
+  const params = useLocalSearchParams<{
+    productId?: string;
+    barcode?: string;
+    name?: string;
+    category?: string;
+    quantity?: string;
+    unit?: string;
+  }>();
+  const [known] = useState<Product | null>(() => {
+    if (!params.productId) return null;
+    try {
+      return (
+        db.select().from(productsTable).where(eq(productsTable.id, params.productId)).get() ?? null
+      );
+    } catch {
+      return null;
+    }
+  });
+  const barcode = params.barcode || null;
+  const paramCategory = CATEGORIES.find((c) => c === params.category) as Category | undefined;
+  const paramUnit = UNITS.find((u) => u === params.unit);
+  const [name, setName] = useState(known?.name ?? params.name ?? '');
+  const [selected, setSelected] = useState<Product | null>(known);
+  const [quantity, setQuantity] = useState(params.quantity ?? '1');
+  const [unit, setUnit] = useState<Unit>(paramUnit ?? known?.defaultUnit ?? 'ud');
+  const [zone, setZone] = useState<Zone>(known?.defaultZone ?? 'fridge');
+  const [expiresAt, setExpiresAt] = useState(
+    known?.shelfLifeDays ? addDays(toDateString(new Date()), known.shelfLifeDays) : '',
+  );
   const [errors, setErrors] = useState<Errors>({});
 
   const suggestions = useMemo(() => {
@@ -64,7 +88,14 @@ export default function AddProductScreen() {
       const product =
         selected && selected.name === name
           ? selected
-          : findOrCreateProduct(db, { name, defaultUnit: unit, defaultZone: zone });
+          : findOrCreateProduct(db, {
+              name,
+              defaultUnit: unit,
+              defaultZone: zone,
+              category: paramCategory,
+              barcode,
+            });
+      if (barcode) attachBarcode(db, product.id, barcode);
       addBatch(db, { productId: product.id, quantity: qty, unit, zone, expiresAt: date || null });
       void rescheduleExpiryNotifications();
       router.back();

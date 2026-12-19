@@ -135,11 +135,15 @@ export default function InventoryScreen() {
         ) : null}
         {undo ? <UndoBar message={undo.message} onUndo={undoLast} /> : null}
 
-        <ActionButton
-          label={`+ ${t.inventory.add}`}
-          variant="primary"
-          onPress={() => router.push('/add')}
-        />
+        <View style={styles.addRow}>
+          <ActionButton
+            label={`+ ${t.inventory.add}`}
+            variant="primary"
+            onPress={() => router.push('/add')}
+          />
+          <ActionButton label={t.inventory.scan} onPress={() => router.push('/scan')} />
+          <ActionButton label={t.inventory.quick} onPress={() => router.push('/quick')} />
+        </View>
       </SafeAreaView>
     </ThemedView>
   );

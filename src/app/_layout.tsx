@@ -39,6 +39,7 @@ function SeededApp({ onSettled }: { onSettled: (ok: boolean) => void }) {
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="add" options={{ presentation: 'modal' }} />
       <Stack.Screen name="scan" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="quick" options={{ presentation: 'modal' }} />
     </Stack>
   );
 }

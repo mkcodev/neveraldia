@@ -15,6 +15,7 @@ import {
   type QuickAction,
   type QuickItem,
 } from '@/db/repositories/quick';
+import { parseWithAi } from '@/db/repositories/ai';
 import { undoMany } from '@/db/repositories/stock';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
@@ -54,6 +55,8 @@ export default function QuickScreen() {
   const [error, setError] = useState<string | null>(null);
   const [historyIds, setHistoryIds] = useState<string[]>([]);
   const [undone, setUndone] = useState(false);
+  const [aiOffer, setAiOffer] = useState(false);
+  const [aiBusy, setAiBusy] = useState(false);
 
   const problems = useMemo(() => {
     if (phase !== 'review') return [];
@@ -67,6 +70,7 @@ export default function QuickScreen() {
 
   const understand = () => {
     const result = parseText(text);
+    setAiOffer(result.status !== 'ok');
     if (result.status === 'unknown') {
       setNote(null);
       setError(t.quick.unknownBody);
@@ -84,6 +88,34 @@ export default function QuickScreen() {
         assumed: it.quantityAssumed,
       })),
     );
+    setPhase('review');
+  };
+
+  const askAi = async () => {
+    setAiBusy(true);
+    setError(null);
+    const outcome = await parseWithAi(db, text, { baseUrl: process.env.EXPO_PUBLIC_API_URL });
+    setAiBusy(false);
+    if (outcome.kind === 'error') {
+      setError(t.quick.ai.errors[outcome.reason]);
+      return;
+    }
+    if (outcome.items.length === 0) {
+      setError(t.quick.ai.nothing);
+      return;
+    }
+    setRows(
+      outcome.items.map((it, i) => ({
+        rowId: i,
+        action: it.action,
+        name: it.name,
+        quantity: String(it.quantity).replace('.', ','),
+        unit: it.unit,
+        assumed: false,
+      })),
+    );
+    setNote(t.quick.ai.fromAi);
+    setAiOffer(false);
     setPhase('review');
   };
 
@@ -145,6 +177,18 @@ export default function QuickScreen() {
                 <View accessibilityRole="alert">
                   <ThemedText type="smallBold">⚠ {t.quick.unknownTitle}</ThemedText>
                   <ThemedText themeColor="textSecondary">{error}</ThemedText>
+                </View>
+              ) : null}
+              {aiOffer ? (
+                <View style={styles.block}>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {t.quick.ai.privacy}
+                  </ThemedText>
+                  <ActionButton
+                    label={aiBusy ? t.quick.ai.working : t.quick.ai.offer}
+                    disabled={aiBusy}
+                    onPress={() => void askAi()}
+                  />
                 </View>
               ) : null}
               <View style={styles.buttons}>
@@ -222,6 +266,18 @@ export default function QuickScreen() {
                 );
               })}
               {error ? <ThemedText accessibilityRole="alert">⚠ {error}</ThemedText> : null}
+              {aiOffer ? (
+                <View style={styles.block}>
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {t.quick.ai.privacy}
+                  </ThemedText>
+                  <ActionButton
+                    label={aiBusy ? t.quick.ai.working : t.quick.ai.offer}
+                    disabled={aiBusy}
+                    onPress={() => void askAi()}
+                  />
+                </View>
+              ) : null}
               <View style={styles.buttons}>
                 <ActionButton label={t.quick.back} onPress={() => setPhase('input')} />
                 <ActionButton

@@ -99,6 +99,24 @@ export const es = {
     undo: 'Deshacer',
     undone: 'Cambios deshechos',
     close: 'Cerrar',
+    ai: {
+      offer: 'Probar con IA',
+      privacy:
+        'Se enviará solo esta frase (y nombres de productos) a un servicio de IA externo. No se cambia nada sin tu confirmación.',
+      working: 'Pensando…',
+      fromAi: 'Sugerido por la IA. Revísalo con cuidado antes de confirmar.',
+      nothing: 'La IA tampoco ha encontrado nada que guardar.',
+      errors: {
+        not_configured: 'La IA no está disponible en esta versión.',
+        offline: 'No hay conexión. Prueba otra vez más tarde o corrige la frase.',
+        rate_limited: 'Has llegado al límite diario de la IA. Mañana podrás volver a usarla.',
+        busy: 'La IA está ocupada. Inténtalo de nuevo en un momento.',
+        bad_output: 'La IA no ha dado una respuesta válida. Reescribe la frase.',
+        unavailable: 'La IA no responde ahora mismo. Prueba más tarde.',
+        empty: 'Escribe algo para empezar.',
+        too_long: 'La frase es demasiado larga.',
+      },
+    },
   },
   scan: {
     title: 'Escanear código de barras',

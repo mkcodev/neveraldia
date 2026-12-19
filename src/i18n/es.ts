@@ -172,6 +172,10 @@ export const es = {
     title: 'Lista de la compra',
     emptyTitle: 'Nada que comprar',
     emptyBody: 'Aquí verás lo que necesitas comprar.',
+    reverseTitle: 'Qué comprar para cocinar',
+    reverseBody: 'Con poco más podrías cocinar estas recetas.',
+    reverseNoRecipes: 'Cuando haya recetas, aquí verás qué te falta para cocinarlas.',
+    alreadyHave: (names: string[]) => `Ya tienes: ${names.join(', ')}.`,
   },
   recipes: {
     title: 'Recetas',

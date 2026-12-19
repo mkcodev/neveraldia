@@ -261,5 +261,5 @@ Cada fase termina con: la app arrancando sin errores, `lint`, `typecheck` y test
 
 ## Pendientes
 - Límites por IP y global (valores concretos) en la fase 5.
-- Cifras actuales de límites de OpenFoodFacts: verificar en la fase 3.
+- Límites de OpenFoodFacts verificados (fase 3): 15 lecturas de producto por minuto y por IP, 10 búsquedas por minuto; el cliente espacia las peticiones 5 s y exige User-Agent propio.
 - Primer commit y rama base: el repo está en `master` sin commits; confirmar si `main` y repo de GitHub se crean antes de la fase 0b.

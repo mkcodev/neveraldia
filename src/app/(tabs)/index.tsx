@@ -167,4 +167,5 @@ const styles = StyleSheet.create({
   list: { gap: Spacing.two, paddingVertical: Spacing.two },
   empty: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: Spacing.two },
   centered: { textAlign: 'center' },
+  addRow: { flexDirection: 'row', gap: Spacing.two, flexWrap: 'wrap' },
 });

@@ -1,3 +1,4 @@
+import { CATEGORIES, UNITS, ZONES } from '@/db/enums';
 import { es } from '../es';
 
 function collectStrings(value: unknown, out: string[] = []): string[] {
@@ -21,5 +22,11 @@ describe('es strings', () => {
     const strings = collectStrings(es);
     expect(strings.length).toBeGreaterThan(0);
     expect(strings.every((s) => s.trim().length > 0)).toBe(true);
+  });
+
+  it('labels every zone, unit and category', () => {
+    expect(Object.keys(es.zones).sort()).toEqual([...ZONES].sort());
+    expect(Object.keys(es.units).sort()).toEqual([...UNITS].sort());
+    expect(Object.keys(es.categories).sort()).toEqual([...CATEGORIES].sort());
   });
 });

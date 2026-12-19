@@ -4,7 +4,7 @@ App móvil (Android primero) para controlar nevera, congelador y despensa: stock
 
 Diferenciales: (1) alta/baja rapidísima con lenguaje natural; (2) **compra inversa**: la lista sale de lo que ya tengo.
 
-Estado: plan aprobado. Fases 0a, 0b (sin CI ni build, ver FLUJO), 1, 2, 3, 4, 5 y 6 mergeadas; siguen 7, 8 y 9. Nada probado aún en el móvil.
+Estado: plan aprobado. Fases 0a a 9 implementadas y mergeadas, salvo lo que depende de cuentas externas (CI en GitHub por falta de scope `workflow`, builds EAS, despliegue en Vercel, clave de Gemini) y de probar en el móvil.
 
 ## Decisiones tomadas
 

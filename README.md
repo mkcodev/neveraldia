@@ -19,6 +19,12 @@ npm run db:generate   # after changing src/db/schema.ts
 
 Expo SDK 58, React Native 0.88, TypeScript (strict), Expo Router, `expo-sqlite` + Drizzle ORM, Zod, Jest.
 
+## Docs
+
+- `docs/FLUJO.md`: git workflow.
+- `docs/BACKEND.md`: Vercel AI functions and limits.
+- `docs/privacy-policy.md`: privacy policy (Spanish).
+
 ## Configuration
 
 Set `EXPO_PUBLIC_API_URL` (URL of the serverless API) in a local, untracked environment file. Never commit secrets.

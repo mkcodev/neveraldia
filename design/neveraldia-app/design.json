@@ -1,0 +1,34 @@
+{
+  "title": "Neveraldia · rediseño",
+  "brief": "App móvil Android para controlar nevera, congelador y despensa. Tarea principal: saber de un vistazo qué tengo y qué caduca pronto, y marcar qué he gastado. Tres direcciones visuales para Inventario y Caducidades, en claro y oscuro.",
+  "artboards": [
+    {
+      "file": "01-lista-por-zonas.html",
+      "title": "Lista por zonas",
+      "tradeoff": "Densa y rápida de leer; menos carácter, acciones solo en Caducidades",
+      "width": 1412,
+      "height": 1110
+    },
+    {
+      "file": "02-usalo-primero.html",
+      "title": "Úsalo primero",
+      "tradeoff": "Cálida y centrada en evitar desperdicio; menos productos por pantalla",
+      "width": 1412,
+      "height": 1110
+    },
+    {
+      "file": "03-zonas-con-identidad.html",
+      "title": "Zonas con identidad",
+      "tradeoff": "Muy reconocible y táctil por color de zona; menos texto por producto",
+      "width": 1412,
+      "height": 1110
+    },
+    {
+      "file": "04-zonas-y-dias.html",
+      "title": "Lista por zonas + días",
+      "tradeoff": "Mezcla elegida: densidad de la 01, identidad de zona y barra de añadir de la 03, días restantes visibles",
+      "width": 1412,
+      "height": 1110
+    }
+  ]
+}

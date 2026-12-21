@@ -12,7 +12,7 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 
 ## Tasks
 
-- T1 (S1, S4) Sistema de diseño definitivo en `design/system.md` + `design/system.html` a partir del 04 — inline — hecho (commit pendiente de hash)
+- T1 (S1, S4) Sistema de diseño definitivo en `design/system.md` + `design/system.html` a partir del 04 — inline — hecho (6dc19f8)
 - T2 (S1, S4) Base: tokens en `src/theme/index.ts` (colores claro/oscuro, estados, zonas, radios, tipografía) y componentes compartidos en `src/components/` (incl. caja de días, selector de zona, barra de añadir) — inline/worker — pendiente
 - T3 (S1, S2) Inventario + Caducan — worker paralelo — pendiente
 - T4 (S2) Lista + Recetas + Ajustes — worker paralelo — pendiente

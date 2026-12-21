@@ -1,8 +1,9 @@
 import { Pressable, StyleSheet } from 'react-native';
 
+import { Icon } from '@/components/icon';
 import { ThemedText } from '@/components/themed-text';
 import { useTheme } from '@/hooks/use-theme';
-import { MIN_TOUCH_TARGET, Spacing } from '@/theme';
+import { MIN_TOUCH_TARGET, PRESSED_OPACITY, Radius, Spacing } from '@/theme';
 
 type Props = {
   label: string;
@@ -10,24 +11,25 @@ type Props = {
   onPress: () => void;
 };
 
-/** Toggle chip. Selection is shown by border, fill and a check mark, never by colour alone. */
+/** Toggle chip. Selection is shown by fill, weight and a check icon, never by colour alone. */
 export function Chip({ label, selected = false, onPress }: Props) {
   const theme = useTheme();
+  const color = selected ? theme.tabActiveText : theme.text;
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      style={[
+      style={({ pressed }) => [
         styles.chip,
         {
-          backgroundColor: selected ? theme.backgroundSelected : theme.backgroundElement,
-          borderColor: selected ? theme.primary : theme.border,
-          borderWidth: selected ? 2 : 1,
+          backgroundColor: selected ? theme.tabActive : theme.surfaceMuted,
+          opacity: pressed ? PRESSED_OPACITY : 1,
         },
       ]}>
-      <ThemedText type={selected ? 'smallBold' : 'small'}>
-        {selected ? `✓ ${label}` : label}
+      {selected ? <Icon name="check" size={16} color={color} /> : null}
+      <ThemedText type="callout" style={{ color, fontWeight: selected ? '700' : '600' }}>
+        {label}
       </ThemedText>
     </Pressable>
   );
@@ -37,7 +39,9 @@ const styles = StyleSheet.create({
   chip: {
     minHeight: MIN_TOUCH_TARGET,
     paddingHorizontal: Spacing.three,
-    borderRadius: 22,
-    justifyContent: 'center',
+    borderRadius: Radius.pill,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one + Spacing.half,
   },
 });

@@ -149,7 +149,7 @@ Shared components live in `src/components/`; screens compose them and never hard
 - **ExpiringCard** — `surface`, `border`, radius `lg`, padding 12, gap 12; tall DaysBox; name + quantity (16/650); zone dot 10×10 (radius 3) + "Zona · meta" 13; actions "Comido", "Congelar" (only if freezable and not in freezer), "Tirado": flex 1, min 44, radius `sm`, `surfaceMuted`.
 - **Button** (`ActionButton`) — primary: `primary` fill, `onPrimary` text; secondary: `surfaceMuted`, `text`. Min height 48, radius `md`, `callout` 700, optional icon.
 - **Chip** — min height 44, radius `pill`, `surfaceMuted`; selected: `tabActive` bg, `tabActiveText` text + check icon (not color only).
-- **Tab bar** — native tabs; `tabBackground`, active indicator `tabActive`, active icon `tabActiveText`, labels `tabLabel`. Icons: Inventario (fridge), Caducan (clock), Lista (cart), Recetas (utensils), Ajustes (gear).
+- **Tab bar** — native tabs; `tabBackground`, active indicator `tabActive`, active icon `tabActiveText`, labels `tabLabel`. Icons: Inventario (fridge), Caducan (clock), Lista (cart), Recetas (utensils), Ajustes (gear). Native tabs only take platform icons, so the app uses the closest Material symbols (`kitchen`, `schedule`, `shopping_cart`, `restaurant_menu`, `settings`); every other icon is drawn from the artboard paths with `react-native-svg` (`src/components/icon.tsx`).
 - **EmptyState / error / loading** — centered, icon 40 in `textSecondary`, `title` heading, `callout` body, optional primary button; padding `five`.
 
 ## Component rules (fixed, from CLAUDE.md)

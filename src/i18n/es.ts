@@ -304,6 +304,58 @@ export const es = {
     statusSoon: 'Caduca pronto',
     statusOk: 'En buen estado',
   },
+  ui: {
+    months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+    days: {
+      today: 'Hoy',
+      none: '—',
+      unit: (days: number) => (days === 1 ? 'día' : 'días'),
+      pastUnit: (days: number) => (days === 1 ? 'día pas.' : 'días pas.'),
+    },
+    meta: {
+      expired: (date: string) => `Caducado · desde el ${date}`,
+      today: 'Caduca hoy',
+      soon: (date: string) => `Caduca pronto · el ${date}`,
+      ok: (date: string) => `Bien · el ${date}`,
+      none: 'Sin caducidad',
+    },
+    zoneSelector: {
+      label: 'Zona',
+      all: 'Todo',
+      short: { fridge: 'Nevera', freezer: 'Congel.', pantry: 'Despensa' },
+    },
+    zoneSummary: {
+      count: (n: number) => (n === 1 ? '1 producto' : `${n} productos`),
+      expiringWeek: (n: number) => (n === 1 ? '1 caduca esta semana' : `${n} caducan esta semana`),
+      expired: (n: number) => (n === 1 ? '1 caducado' : `${n} caducados`),
+      noDate: (n: number) => `${n} sin fecha`,
+      allGood: 'Todo en buen estado',
+    },
+    zoneHeading: (zone: string, n: number) =>
+      `${zone}, ${n === 1 ? '1 producto' : `${n} productos`}`,
+    alert: {
+      title: (n: number) =>
+        n === 1 ? '1 producto caduca esta semana' : `${n} productos caducan esta semana`,
+      expired: (n: number) =>
+        n === 1 ? '1 ya ha caducado · revisar ahora' : `${n} ya han caducado · revisar ahora`,
+      review: 'Revisar ahora',
+    },
+    addBar: {
+      label: 'Añadir productos',
+      scan: 'Escanear',
+      manual: 'A mano',
+      write: 'Escribir',
+      scanHint: 'Escanear el código de barras',
+      manualHint: 'Añadir un producto con el formulario',
+      writeHint: 'Escribir varios productos de una vez',
+    },
+    search: 'Buscar producto',
+    viewOptions: 'Ajustes de vista',
+    back: 'Volver',
+    close: 'Cerrar',
+    retry: 'Reintentar',
+    loading: 'Cargando…',
+  },
   db: {
     loading: 'Preparando tus datos…',
     errorTitle: 'No se pudo preparar la base de datos',

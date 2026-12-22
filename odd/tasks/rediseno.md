@@ -14,9 +14,9 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 
 - T1 (S1, S4) Sistema de diseño definitivo en `design/system.md` + `design/system.html` a partir del 04 — inline — hecho (6dc19f8)
 - T2 (S1, S4) Base: tokens en `src/theme/index.ts` (colores claro/oscuro, estados, zonas, radios, tipografía) y componentes compartidos en `src/components/` (incl. caja de días, selector de zona, barra de añadir) — inline — hecho (40e9a25, e85f877, f2ffae6)
-- T3 (S1, S2) Inventario + Caducan — worker paralelo — pendiente
-- T4 (S2) Lista + Recetas + Ajustes — worker paralelo — pendiente
-- T5 (S2) Modales add, scan, quick, cook — worker paralelo — pendiente
+- T3 (S1, S2) Inventario + Caducan — worker paralelo — hecho (98a8d6b)
+- T4 (S2) Lista + Recetas + Ajustes — worker paralelo — hecho (6516fa0)
+- T5 (S2) Modales add, scan, quick, cook — worker paralelo — hecho (3ffef10; textos integrados en a121038)
 - T6 (S4) Verificación: lint, typecheck, test; revisión visual claro/oscuro en web — pendiente
 
 ## Handoff T3-T5 (base de T2)
@@ -37,3 +37,4 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 - L5: T1: `design/system.md` definitivo (tokens del 04 con nombres TS, contraste AA medido) y `design/system.html` generado por `design/_system-gen.mjs`.
 - L6: Iconos: "react-native-svg (recomendada)" — mismos paths SVG del artboard; requiere nuevo dev build EAS.
 - L7: T2 hecho: base de tokens y componentes; lint, typecheck y 245 tests en verde. Límite de slice: 40e9a25..f2ffae6.
+- L8: T3-T5 con workers en paralelo (T4 y T5 en worktrees temporales porque el runtime trata `(tabs)` como patrón). Commits 98a8d6b, 6516fa0, 3ffef10; textos integrados en `es.ts` y alias antiguos eliminados en a121038; lint, typecheck y 245 tests en verde. Límite de slice: 98a8d6b..a121038.

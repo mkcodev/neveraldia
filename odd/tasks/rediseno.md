@@ -18,7 +18,7 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 - T4 (S2) Lista + Recetas + Ajustes — worker paralelo — hecho (6516fa0)
 - T5 (S2) Modales add, scan, quick, cook — worker paralelo — hecho (3ffef10; textos integrados en a121038)
 - T6 (S4) Verificación: lint, typecheck, test; revisión visual claro/oscuro en web — hecho (992b5a3 y commit de correcciones)
-- T7 (S4) Avisos de la revisión R3-001..003: error de guardado siempre visible en add/cook/quick; error al añadir visible en Lista tras un fallo de carga; botón de categorías coherente con categoría elegida — worker — pendiente
+- T7 (S4) Avisos de la revisión R3-001..003: error de guardado siempre visible en add/cook/quick; error al añadir visible en Lista tras un fallo de carga; botón de categorías coherente con categoría elegida — worker — hecho (e7ae702); Risk: item 6 (sin tests de componentes)
 
 ## Handoff T3-T5 (base de T2)
 

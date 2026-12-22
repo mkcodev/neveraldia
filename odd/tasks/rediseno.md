@@ -17,7 +17,7 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 - T3 (S1, S2) Inventario + Caducan — worker paralelo — hecho (98a8d6b)
 - T4 (S2) Lista + Recetas + Ajustes — worker paralelo — hecho (6516fa0)
 - T5 (S2) Modales add, scan, quick, cook — worker paralelo — hecho (3ffef10; textos integrados en a121038)
-- T6 (S4) Verificación: lint, typecheck, test; revisión visual claro/oscuro en web — pendiente
+- T6 (S4) Verificación: lint, typecheck, test; revisión visual claro/oscuro en web — hecho (992b5a3 y commit de correcciones)
 
 ## Handoff T3-T5 (base de T2)
 
@@ -38,3 +38,4 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 - L6: Iconos: "react-native-svg (recomendada)" — mismos paths SVG del artboard; requiere nuevo dev build EAS.
 - L7: T2 hecho: base de tokens y componentes; lint, typecheck y 245 tests en verde. Límite de slice: 40e9a25..f2ffae6.
 - L8: T3-T5 con workers en paralelo (T4 y T5 en worktrees temporales porque el runtime trata `(tabs)` como patrón). Commits 98a8d6b, 6516fa0, 3ffef10; textos integrados en `es.ts` y alias antiguos eliminados en a121038; lint, typecheck y 245 tests en verde. Límite de slice: 98a8d6b..a121038.
+- L9: T6: lint, typecheck y 245 tests en verde; revisión visual en web (Chrome headless, claro y oscuro, 390 y 360 px). Corregidos textos cortados, chips < 44 px y un prop nativo filtrado a web. Sin probar en Android: pestañas nativas, cámara, notificaciones, teclado. `Risk: none`.

@@ -18,6 +18,7 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 - T4 (S2) Lista + Recetas + Ajustes — worker paralelo — hecho (6516fa0)
 - T5 (S2) Modales add, scan, quick, cook — worker paralelo — hecho (3ffef10; textos integrados en a121038)
 - T6 (S4) Verificación: lint, typecheck, test; revisión visual claro/oscuro en web — hecho (992b5a3 y commit de correcciones)
+- T7 (S4) Avisos de la revisión R3-001..003: error de guardado siempre visible en add/cook/quick; error al añadir visible en Lista tras un fallo de carga; botón de categorías coherente con categoría elegida — worker — pendiente
 
 ## Handoff T3-T5 (base de T2)
 
@@ -40,3 +41,4 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 - L8: T3-T5 con workers en paralelo (T4 y T5 en worktrees temporales porque el runtime trata `(tabs)` como patrón). Commits 98a8d6b, 6516fa0, 3ffef10; textos integrados en `es.ts` y alias antiguos eliminados en a121038; lint, typecheck y 245 tests en verde. Límite de slice: 98a8d6b..a121038.
 - L9: T6: lint, typecheck y 245 tests en verde; revisión visual en web (Chrome headless, claro y oscuro, 390 y 360 px). Corregidos textos cortados, chips < 44 px y un prop nativo filtrado a web. Sin probar en Android: pestañas nativas, cámara, notificaciones, teclado. `Risk: item 6 (las pantallas no tienen tests de componentes)`.
 - L10: Revisión nativa review-4a418ebf7cf7eb24 (e1c76b9..HEAD, legibilidad y fiabilidad) aprobada. Avisos no bloqueantes pendientes: R2-001..004, R3-001..004.
+- L11: "arregla los R3" → T7 (R3-001, R3-002, R3-003; R3-004, tests, queda aparte).

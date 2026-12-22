@@ -85,6 +85,7 @@ export const es = {
       quantity: 'La cantidad debe ser un número mayor que 0.',
       date: 'La fecha no es válida. Usa el formato AAAA-MM-DD.',
       save: 'No se pudo guardar. Inténtalo de nuevo.',
+      review: 'No se ha guardado. Revisa los campos marcados.',
     },
     suggestions: 'Productos que ya conoces',
     datePlaceholder: '2026-01-31',

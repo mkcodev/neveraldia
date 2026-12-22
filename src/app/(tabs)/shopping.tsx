@@ -144,7 +144,8 @@ export default function ShoppingScreen() {
   const [reverse, setReverse] = useState<ReverseResult | null>(null);
   const [name, setName] = useState('');
   const [prices, setPrices] = useState<Record<string, string>>({});
-  const [error, setError] = useState<string | null>(null);
+  // Add/save failures only; a load failure is `loadFailed` and has its own status message.
+  const [actionError, setActionError] = useState<string | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
   const [undo, setUndo] = useState<string[] | null>(null);
@@ -155,29 +156,32 @@ export default function ShoppingScreen() {
       syncMinStockItems(db);
       setItems(listShopping(db));
       setReverse(reverseSuggestions(db, toDateString(new Date()), recipes));
-      setError(null);
       setLoadFailed(false);
     } catch {
-      setError(t.shopping.errors.load);
       setLoadFailed(true);
     }
     setLoaded(true);
   }, []);
-  useFocusEffect(load);
+  useFocusEffect(
+    useCallback(() => {
+      setActionError(null);
+      load();
+    }, [load]),
+  );
 
   const act = (fn: () => void) => {
     try {
       fn();
-      setError(null);
+      setActionError(null);
     } catch {
-      setError(t.shopping.errors.save);
+      setActionError(t.shopping.errors.save);
     }
     load();
   };
 
   const add = () => {
     if (!name.trim()) {
-      setError(t.shopping.errors.add);
+      setActionError(t.shopping.errors.add);
       return;
     }
     act(() => {
@@ -262,7 +266,7 @@ export default function ShoppingScreen() {
               <ActionButton label={t.shopping.add} variant="primary" onPress={add} />
             </View>
 
-            {error && !loadFailed ? <InlineError message={error} /> : null}
+            {actionError ? <InlineError message={actionError} /> : null}
 
             {renderStatus()}
 

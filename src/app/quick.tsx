@@ -305,7 +305,6 @@ export default function QuickScreen() {
                   </View>
                 );
               })}
-              {error ? <Notice tone="error" body={error} /> : null}
               {aiBlock}
             </View>
           ) : null}
@@ -317,61 +316,68 @@ export default function QuickScreen() {
               ) : (
                 <Notice tone="success" icon="check" title={t.quick.done} />
               )}
-              {error ? <Notice tone="error" body={error} /> : null}
             </View>
           ) : null}
         </ScrollView>
 
         <View
           style={[styles.footer, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-          {phase === 'input' ? (
-            <>
-              <ActionButton
-                label={t.quick.close}
-                onPress={() => router.back()}
-                style={styles.grow}
-              />
-              <ActionButton
-                label={t.quick.understand}
-                variant="primary"
-                icon="check"
-                disabled={!text.trim()}
-                onPress={understand}
-                style={styles.growMore}
-              />
-            </>
-          ) : null}
-          {phase === 'review' ? (
-            <>
-              <ActionButton
-                label={t.quick.back}
-                icon="chevronLeft"
-                onPress={() => setPhase('input')}
-                style={styles.grow}
-              />
-              <ActionButton
-                label={t.quick.confirm}
-                variant="primary"
-                icon="check"
-                disabled={blocked}
-                onPress={confirm}
-                style={styles.growMore}
-              />
-            </>
-          ) : null}
-          {phase === 'done' ? (
-            <>
-              {!undone ? (
-                <ActionButton label={t.quick.undo} icon="undo" onPress={undo} style={styles.grow} />
-              ) : null}
-              <ActionButton
-                label={t.quick.close}
-                variant="primary"
-                onPress={() => router.back()}
-                style={styles.growMore}
-              />
-            </>
-          ) : null}
+          {phase !== 'input' && error ? <Notice tone="error" body={error} /> : null}
+          <View style={styles.actions}>
+            {phase === 'input' ? (
+              <>
+                <ActionButton
+                  label={t.quick.close}
+                  onPress={() => router.back()}
+                  style={styles.grow}
+                />
+                <ActionButton
+                  label={t.quick.understand}
+                  variant="primary"
+                  icon="check"
+                  disabled={!text.trim()}
+                  onPress={understand}
+                  style={styles.growMore}
+                />
+              </>
+            ) : null}
+            {phase === 'review' ? (
+              <>
+                <ActionButton
+                  label={t.quick.back}
+                  icon="chevronLeft"
+                  onPress={() => setPhase('input')}
+                  style={styles.grow}
+                />
+                <ActionButton
+                  label={t.quick.confirm}
+                  variant="primary"
+                  icon="check"
+                  disabled={blocked}
+                  onPress={confirm}
+                  style={styles.growMore}
+                />
+              </>
+            ) : null}
+            {phase === 'done' ? (
+              <>
+                {!undone ? (
+                  <ActionButton
+                    label={t.quick.undo}
+                    icon="undo"
+                    onPress={undo}
+                    style={styles.grow}
+                  />
+                ) : null}
+                <ActionButton
+                  label={t.quick.close}
+                  variant="primary"
+                  onPress={() => router.back()}
+                  style={styles.growMore}
+                />
+              </>
+            ) : null}
+          </View>
         </View>
       </SafeAreaView>
     </ThemedView>
@@ -485,8 +491,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.twoHalf + Spacing.half,
     borderRadius: Radius.md,
   },
+  actions: { flexDirection: 'row', gap: Spacing.two },
   footer: {
-    flexDirection: 'row',
     gap: Spacing.two,
     paddingHorizontal: Spacing.threeHalf,
     paddingVertical: Spacing.twoHalf,

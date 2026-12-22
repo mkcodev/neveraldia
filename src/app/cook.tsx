@@ -231,7 +231,6 @@ export default function CookScreen() {
                   ) : null}
                 </View>
               ))}
-              {error ? <Notice tone="error" body={error} /> : null}
             </View>
           ) : (
             <View style={styles.block} accessibilityLiveRegion="polite">
@@ -240,43 +239,45 @@ export default function CookScreen() {
               ) : (
                 <Notice tone="success" icon="check" title={t.recipes.done} />
               )}
-              {error ? <Notice tone="error" body={error} /> : null}
             </View>
           )}
         </ScrollView>
 
         <View
           style={[styles.footer, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-          {phase === 'review' ? (
-            <>
-              <ActionButton label={t.recipes.cancel} onPress={close} style={styles.grow} />
-              <ActionButton
-                label={t.recipes.confirm}
-                variant="primary"
-                icon="check"
-                disabled={blocked}
-                onPress={confirm}
-                style={styles.growMore}
-              />
-            </>
-          ) : (
-            <>
-              {!undone ? (
+          {error ? <Notice tone="error" body={error} /> : null}
+          <View style={styles.actions}>
+            {phase === 'review' ? (
+              <>
+                <ActionButton label={t.recipes.cancel} onPress={close} style={styles.grow} />
                 <ActionButton
-                  label={t.recipes.undo}
-                  icon="undo"
-                  onPress={undo}
-                  style={styles.grow}
+                  label={t.recipes.confirm}
+                  variant="primary"
+                  icon="check"
+                  disabled={blocked}
+                  onPress={confirm}
+                  style={styles.growMore}
                 />
-              ) : null}
-              <ActionButton
-                label={t.recipes.close}
-                variant="primary"
-                onPress={close}
-                style={styles.growMore}
-              />
-            </>
-          )}
+              </>
+            ) : (
+              <>
+                {!undone ? (
+                  <ActionButton
+                    label={t.recipes.undo}
+                    icon="undo"
+                    onPress={undo}
+                    style={styles.grow}
+                  />
+                ) : null}
+                <ActionButton
+                  label={t.recipes.close}
+                  variant="primary"
+                  onPress={close}
+                  style={styles.growMore}
+                />
+              </>
+            )}
+          </View>
         </View>
       </SafeAreaView>
     </ThemedView>
@@ -375,8 +376,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.twoHalf + Spacing.half,
     borderRadius: Radius.md,
   },
+  actions: { flexDirection: 'row', gap: Spacing.two },
   footer: {
-    flexDirection: 'row',
     gap: Spacing.two,
     paddingHorizontal: Spacing.threeHalf,
     paddingVertical: Spacing.twoHalf,

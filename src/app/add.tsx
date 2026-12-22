@@ -125,6 +125,9 @@ export default function AddProductScreen() {
     }
   };
 
+  // Shown in the fixed footer so a failed submit is visible wherever the form is scrolled.
+  const submitError = errors.save ?? (Object.keys(errors).length ? t.add.errors.review : null);
+
   const fieldStyle = (invalid?: boolean) => [
     styles.input,
     {
@@ -244,20 +247,21 @@ export default function AddProductScreen() {
               style={[fieldStyle(), tabularNums]}
             />
           </View>
-
-          {errors.save ? <FieldError message={errors.save} /> : null}
         </ScrollView>
 
         <View
           style={[styles.footer, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-          <ActionButton label={t.add.cancel} onPress={() => router.back()} style={styles.grow} />
-          <ActionButton
-            label={t.add.save}
-            variant="primary"
-            icon="check"
-            onPress={save}
-            style={styles.growMore}
-          />
+          {submitError ? <FieldError message={submitError} /> : null}
+          <View style={styles.actions}>
+            <ActionButton label={t.add.cancel} onPress={() => router.back()} style={styles.grow} />
+            <ActionButton
+              label={t.add.save}
+              variant="primary"
+              icon="check"
+              onPress={save}
+              style={styles.growMore}
+            />
+          </View>
         </View>
       </SafeAreaView>
     </ThemedView>
@@ -375,8 +379,8 @@ const styles = StyleSheet.create({
     borderRadius: Radius.sm,
   },
   errorText: { flex: 1, fontWeight: '600' },
+  actions: { flexDirection: 'row', gap: Spacing.two },
   footer: {
-    flexDirection: 'row',
     gap: Spacing.two,
     paddingHorizontal: Spacing.threeHalf,
     paddingVertical: Spacing.twoHalf,

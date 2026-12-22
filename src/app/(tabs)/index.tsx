@@ -53,8 +53,8 @@ export default function InventoryScreen() {
 
   const today = toDateString(new Date());
   const filtering = !!(zone || category || search.trim());
-  // An active category filter stays visible even when the panel is closed.
-  const showCategories = categoriesOpen || !!category;
+  // A closed panel still shows the active filter and "all", so it can be seen and undone.
+  const visibleCategories = categoriesOpen ? CATEGORIES : category ? [category] : [];
 
   // Entries keep the repository's soonest-expiring-first order inside each zone.
   const groups = useMemo<ZoneGroup[]>(
@@ -132,7 +132,7 @@ export default function InventoryScreen() {
               <ZoneSelector value={zoneFilter} onChange={setZoneFilter} />
             </View>
 
-            {showCategories ? (
+            {visibleCategories.length > 0 ? (
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -143,7 +143,7 @@ export default function InventoryScreen() {
                   selected={!category}
                   onPress={() => setCategory(undefined)}
                 />
-                {CATEGORIES.map((c) => (
+                {visibleCategories.map((c) => (
                   <Chip
                     key={c}
                     label={t.categories[c]}

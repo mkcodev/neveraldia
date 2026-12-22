@@ -15,7 +15,6 @@ import { listInventory, type InventoryEntry } from '@/db/repositories/inventory'
 import { useStockActions } from '@/hooks/use-stock-actions';
 import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { inventoryUi } from '@/i18n/es-inventory';
 import { toDateString } from '@/lib/dates';
 import { expiryStatus } from '@/lib/expiry';
 import { ADD_BAR_HEIGHT, BottomTabInset, MaxContentWidth, Spacing } from '@/theme';
@@ -68,7 +67,7 @@ export default function ExpiringScreen() {
     return groups
       .map((key) => ({
         key,
-        title: inventoryUi.expiring.groups[key],
+        title: t.expiring.groups[key],
         icon: GROUP_ICONS[key],
         data: entries.filter((e) => groupOf(e, today) === key),
       }))
@@ -78,7 +77,7 @@ export default function ExpiringScreen() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea} edges={['top']}>
-        <ScreenHeader title={t.expiring.title} subtitle={inventoryUi.expiring.subtitle} />
+        <ScreenHeader title={t.expiring.title} subtitle={t.expiring.subtitle} />
         <View style={styles.body}>
           {error ? (
             <StatusMessage

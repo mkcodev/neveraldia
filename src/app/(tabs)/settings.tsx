@@ -13,7 +13,6 @@ import { BackupError, exportBackupJson, importBackup, parseBackup } from '@/db/r
 import { getAdvanceDays, setAdvanceDays } from '@/db/repositories/settings';
 import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { listsUi } from '@/i18n/es-lists';
 import { ensurePermission, rescheduleExpiryNotifications } from '@/notifications';
 import {
   BottomTabInset,
@@ -146,7 +145,7 @@ export default function SettingsScreen() {
           <ScreenHeader title={t.settings.title} />
 
           <View style={styles.body}>
-            <Section label={listsUi.settings.notificationsSection} icon="clock">
+            <Section label={t.settings.notificationsSection} icon="clock">
               <ThemedText type="section" accessibilityRole="header">
                 {t.settings.advanceTitle}
               </ThemedText>
@@ -167,7 +166,7 @@ export default function SettingsScreen() {
               {denied ? <Notice tone="warning" message={t.settings.permissionDenied} /> : null}
             </Section>
 
-            <Section label={listsUi.settings.backupSection} icon="jar">
+            <Section label={t.settings.backupSection} icon="jar">
               <ThemedText type="section" accessibilityRole="header">
                 {t.settings.backupTitle}
               </ThemedText>

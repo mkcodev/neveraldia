@@ -19,7 +19,6 @@ import { addBatch } from '@/db/repositories/stock';
 import { products as productsTable } from '@/db/schema';
 import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { modalsUi } from '@/i18n/es-modals';
 import { addDays, isValidDateString, toDateString } from '@/lib/dates';
 import { rescheduleExpiryNotifications } from '@/notifications';
 import {
@@ -162,7 +161,7 @@ export default function AddProductScreen() {
             {suggestions.length ? (
               <View style={styles.suggestions}>
                 <ThemedText type="overline" themeColor="textSecondary">
-                  {modalsUi.add.suggestions}
+                  {t.add.suggestions}
                 </ThemedText>
                 <ListGroup>
                   {suggestions.map((p) => (
@@ -222,7 +221,7 @@ export default function AddProductScreen() {
             <TextInput
               value={expiresAt}
               onChangeText={setExpiresAt}
-              placeholder={modalsUi.add.datePlaceholder}
+              placeholder={t.add.datePlaceholder}
               placeholderTextColor={theme.textSecondary}
               keyboardType="numbers-and-punctuation"
               accessibilityLabel={t.add.expiresAt}

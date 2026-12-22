@@ -22,7 +22,6 @@ import { parseWithAi } from '@/db/repositories/ai';
 import { undoMany } from '@/db/repositories/stock';
 import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { modalsUi } from '@/i18n/es-modals';
 import { toDateString } from '@/lib/dates';
 import { parseText } from '@/lib/parser';
 import { rescheduleExpiryNotifications } from '@/notifications';
@@ -237,11 +236,7 @@ export default function QuickScreen() {
               </View>
               {note ? <Notice tone="warning" body={note} /> : null}
               {rows.length === 0 ? (
-                <StatusMessage
-                  icon="pen"
-                  heading={modalsUi.quick.emptyTitle}
-                  body={modalsUi.quick.emptyBody}
-                />
+                <StatusMessage icon="pen" heading={t.quick.emptyTitle} body={t.quick.emptyBody} />
               ) : null}
               {rows.map((r, i) => {
                 const problem = problems[i];

@@ -26,7 +26,6 @@ import {
 import { undoMany } from '@/db/repositories/stock';
 import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { listsUi } from '@/i18n/es-lists';
 import { toDateString } from '@/lib/dates';
 import type { ReverseResult } from '@/lib/reverse-shopping';
 import { rescheduleExpiryNotifications } from '@/notifications';
@@ -55,7 +54,7 @@ function SectionHeading({ title, count }: { title: string; count?: number }) {
     <View
       accessible
       accessibilityRole="header"
-      accessibilityLabel={count === undefined ? title : listsUi.sectionLabel(title, count)}
+      accessibilityLabel={count === undefined ? title : t.ui.sectionLabel(title, count)}
       style={styles.sectionHeading}>
       <ThemedText type="overline" themeColor="textSecondary" style={styles.flex}>
         {title}
@@ -213,13 +212,13 @@ export default function ShoppingScreen() {
   const inputColors = { color: theme.text, borderColor: theme.border };
 
   const renderStatus = () => {
-    if (!loaded) return <StatusMessage kind="loading" heading={listsUi.shopping.loading} />;
+    if (!loaded) return <StatusMessage kind="loading" heading={t.shopping.loading} />;
     if (loadFailed)
       return (
         <StatusMessage
           kind="error"
           heading={t.shopping.errors.load}
-          body={listsUi.shopping.errorBody}
+          body={t.shopping.errorBody}
           action={{ label: t.ui.retry, onPress: load }}
         />
       );
@@ -240,7 +239,7 @@ export default function ShoppingScreen() {
             title={t.shopping.title}
             subtitle={
               showLists && items.length > 0
-                ? listsUi.shopping.summary(pending.length, done.length)
+                ? t.shopping.summary(pending.length, done.length)
                 : undefined
             }
           />
@@ -378,7 +377,7 @@ export default function ShoppingScreen() {
                           <View style={[styles.main, styles.suggestionMain]}>
                             <ThemedText type="body">{s.name}</ThemedText>
                             <ThemedText type="meta" themeColor="textSecondary">
-                              {listsUi.shopping.forRecipes(s.recipes.map((r) => r.name))}
+                              {t.shopping.forRecipes(s.recipes.map((r) => r.name))}
                             </ThemedText>
                           </View>
                           <ActionButton

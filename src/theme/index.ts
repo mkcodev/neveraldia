@@ -19,10 +19,6 @@ export const Colors = {
     tabBackground: '#FFFFFF',
     tabActive: '#CDEBDF',
     tabActiveText: '#0A4D3A',
-    /** @deprecated use `surfaceMuted`; kept until every screen is migrated (#29). */
-    backgroundElement: '#E8EFEB',
-    /** @deprecated use `tabActive`; kept until every screen is migrated (#29). */
-    backgroundSelected: '#CDEBDF',
   },
   dark: {
     background: '#0D1311',
@@ -36,10 +32,6 @@ export const Colors = {
     tabBackground: '#121916',
     tabActive: '#1E4537',
     tabActiveText: '#BDF2DE',
-    /** @deprecated use `surfaceMuted`; kept until every screen is migrated (#29). */
-    backgroundElement: '#1F2925',
-    /** @deprecated use `tabActive`; kept until every screen is migrated (#29). */
-    backgroundSelected: '#1E4537',
   },
 } as const;
 

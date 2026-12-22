@@ -13,7 +13,6 @@ import { consumeBatch, freezeBatch } from '@/db/repositories/stock';
 import type { Undo } from '@/hooks/use-stock-actions';
 import { usePalette } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { inventoryUi } from '@/i18n/es-inventory';
 import { freezerExpiry } from '@/lib/freeze';
 import { expiryStatus } from '@/lib/expiry';
 import { PRESSED_OPACITY, Radius, ROW_MIN_HEIGHT, Spacing, tabularNums } from '@/theme';
@@ -155,12 +154,12 @@ export function InventoryRow({ entry, today, run }: Props) {
       <Pressable
         onPress={() => setExpanded((value) => !value)}
         accessibilityRole="button"
-        accessibilityLabel={inventoryUi.row.a11yLabel(
+        accessibilityLabel={t.inventory.row.a11yLabel(
           product.name,
           quantity,
           expiryA11yLabel(status, batch.expiresAt),
         )}
-        accessibilityHint={expanded ? inventoryUi.row.hideActions : inventoryUi.row.showActions}
+        accessibilityHint={expanded ? t.inventory.row.hideActions : t.inventory.row.showActions}
         accessibilityState={{ expanded }}
         accessibilityActions={actions.map((action) => ({
           name: action.key,

@@ -14,7 +14,6 @@ import { db } from '@/db/client';
 import { findProductByBarcode } from '@/db/repositories/products';
 import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { modalsUi } from '@/i18n/es-modals';
 import { fetchOffProduct, isValidBarcode } from '@/lib/openfoodfacts';
 import { Colors, MaxContentWidth, MIN_TOUCH_TARGET, Radius, Spacing } from '@/theme';
 
@@ -88,7 +87,7 @@ export default function ScanScreen() {
     return (
       <Shell title={t.scan.title} onClose={close}>
         <View style={styles.center}>
-          <StatusMessage kind="loading" heading={modalsUi.scan.checkingPermission} />
+          <StatusMessage kind="loading" heading={t.scan.checkingPermission} />
         </View>
       </Shell>
     );
@@ -129,7 +128,7 @@ export default function ScanScreen() {
       <View
         style={[styles.camera, { backgroundColor: theme.surfaceMuted }]}
         accessible
-        accessibilityLabel={modalsUi.scan.camera}>
+        accessibilityLabel={t.scan.camera}>
         <CameraView
           style={StyleSheet.absoluteFill}
           facing="back"

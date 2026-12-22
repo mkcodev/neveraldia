@@ -17,7 +17,6 @@ import { suggestWithAi } from '@/db/repositories/ai';
 import { listRecipeMatches, loadRecipes } from '@/db/repositories/recipes';
 import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { listsUi } from '@/i18n/es-lists';
 import type { RecipeFilter, RecipeMatch } from '@/lib/recipes/match';
 import { BottomTabInset, MaxContentWidth, MIN_TOUCH_TARGET, Radius, Spacing } from '@/theme';
 
@@ -99,9 +98,9 @@ function RecipeCard({ match, onCook }: { match: RecipeMatch; onCook: () => void 
 
       <View style={styles.tags}>
         {match.canCook ? (
-          <Tag tone="ok" icon="check" label={listsUi.recipes.canCook} />
+          <Tag tone="ok" icon="check" label={t.recipes.canCook} />
         ) : (
-          <Tag tone="none" icon="minus" label={listsUi.recipes.missingCount(match.missingCount)} />
+          <Tag tone="none" icon="minus" label={t.recipes.missingCount(match.missingCount)} />
         )}
         {match.earliestExpiry && match.canCook ? (
           <Tag
@@ -190,7 +189,7 @@ export default function RecipesScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          accessibilityLabel={listsUi.recipes.filtersLabel}
+          accessibilityLabel={t.recipes.filtersLabel}
           contentContainerStyle={styles.chips}>
           {FILTERS.map((f) => (
             <Chip
@@ -214,7 +213,7 @@ export default function RecipesScreen() {
             <Icon name="sparkles" size={20} color={theme.tabActiveText} />
           </View>
           <ThemedText type="section" style={styles.flex}>
-            {listsUi.recipes.surpriseHeading}
+            {t.recipes.surpriseHeading}
           </ThemedText>
         </View>
         <ThemedText type="meta" themeColor="textSecondary" style={styles.regular}>
@@ -256,12 +255,12 @@ export default function RecipesScreen() {
   );
 
   const empty = !loaded ? (
-    <StatusMessage kind="loading" heading={listsUi.recipes.loading} />
+    <StatusMessage kind="loading" heading={t.recipes.loading} />
   ) : error ? (
     <StatusMessage
       kind="error"
-      heading={listsUi.recipes.errorTitle}
-      body={listsUi.recipes.errorBody}
+      heading={t.recipes.errorTitle}
+      body={t.recipes.errorBody}
       action={{ label: t.ui.retry, onPress: load }}
     />
   ) : (
@@ -283,7 +282,7 @@ export default function RecipesScreen() {
               <ScreenHeader
                 title={t.recipes.title}
                 subtitle={
-                  loaded && !error && !noRecipes ? listsUi.recipes.count(matches.length) : undefined
+                  loaded && !error && !noRecipes ? t.recipes.count(matches.length) : undefined
                 }
               />
               {header}

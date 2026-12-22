@@ -21,7 +21,6 @@ import { CATEGORIES, ZONES, type Category, type Zone } from '@/db/enums';
 import { listInventory, type InventoryEntry } from '@/db/repositories/inventory';
 import { useStockActions } from '@/hooks/use-stock-actions';
 import { t } from '@/i18n/es';
-import { inventoryUi } from '@/i18n/es-inventory';
 import { toDateString } from '@/lib/dates';
 import { expiryStatus } from '@/lib/expiry';
 import { ADD_BAR_HEIGHT, BottomTabInset, MaxContentWidth, Spacing } from '@/theme';
@@ -118,8 +117,8 @@ export default function InventoryScreen() {
               action={{
                 icon: 'sliders',
                 accessibilityLabel: categoriesOpen
-                  ? inventoryUi.inventory.hideCategories
-                  : inventoryUi.inventory.showCategories,
+                  ? t.inventory.hideCategories
+                  : t.inventory.showCategories,
                 onPress: () => setCategoriesOpen((open) => !open),
               }}
             />
@@ -127,9 +126,7 @@ export default function InventoryScreen() {
               <SearchField
                 value={search}
                 onChangeText={setSearch}
-                placeholder={
-                  zone ? inventoryUi.inventory.searchIn[zone] : t.inventory.searchPlaceholder
-                }
+                placeholder={zone ? t.inventory.searchIn[zone] : t.inventory.searchPlaceholder}
                 accessibilityLabel={t.inventory.searchLabel}
               />
               <ZoneSelector value={zoneFilter} onChange={setZoneFilter} />
@@ -139,7 +136,7 @@ export default function InventoryScreen() {
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                accessibilityLabel={inventoryUi.inventory.categoryLabel}
+                accessibilityLabel={t.inventory.categoryLabel}
                 contentContainerStyle={styles.chips}>
                 <Chip
                   label={t.inventory.all}

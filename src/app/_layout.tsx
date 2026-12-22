@@ -2,17 +2,18 @@ import { useMigrations } from 'drizzle-orm/expo-sqlite/migrator';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, useColorScheme } from 'react-native';
+import { useColorScheme } from 'react-native';
 
 import migrations from '../../drizzle/migrations';
 
-import { ThemedText } from '@/components/themed-text';
+import { StatusMessage } from '@/components/status-message';
 import { ThemedView } from '@/components/themed-view';
 import { db } from '@/db/client';
 import { seedProducts } from '@/db/repositories/seed';
+import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
 import { configureNotifications, rescheduleExpiryNotifications } from '@/notifications';
-import { Spacing } from '@/theme';
+import { Colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 configureNotifications();
@@ -33,14 +34,20 @@ function SeededApp({ onSettled }: { onSettled: (ok: boolean) => void }) {
     if (ok) void rescheduleExpiryNotifications();
   }, [ok, onSettled]);
 
+  const theme = useTheme();
   if (!ok) return <ErrorView />;
+  const modal = {
+    presentation: 'modal',
+    // Modals paint the screen background before their content mounts (no white flash in dark).
+    contentStyle: { backgroundColor: theme.background },
+  } as const;
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="add" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="scan" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="quick" options={{ presentation: 'modal' }} />
-      <Stack.Screen name="cook" options={{ presentation: 'modal' }} />
+      <Stack.Screen name="add" options={modal} />
+      <Stack.Screen name="scan" options={modal} />
+      <Stack.Screen name="quick" options={modal} />
+      <Stack.Screen name="cook" options={modal} />
     </Stack>
   );
 }
@@ -48,12 +55,26 @@ function SeededApp({ onSettled }: { onSettled: (ok: boolean) => void }) {
 function ErrorView() {
   return (
     <ThemedView style={styles.center}>
-      <ThemedText type="subtitle" accessibilityRole="header">
-        {t.db.errorTitle}
-      </ThemedText>
-      <ThemedText themeColor="textSecondary">{t.db.errorBody}</ThemedText>
+      <StatusMessage kind="error" heading={t.db.errorTitle} body={t.db.errorBody} />
     </ThemedView>
   );
+}
+
+/** Navigation theme built from the design tokens so native chrome matches the app. */
+function navigationTheme(scheme: 'light' | 'dark') {
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+  const colors = Colors[scheme];
+  return {
+    ...base,
+    colors: {
+      ...base.colors,
+      primary: colors.primary,
+      background: colors.background,
+      card: colors.surface,
+      text: colors.text,
+      border: colors.border,
+    },
+  };
 }
 
 export default function RootLayout() {
@@ -69,14 +90,14 @@ export default function RootLayout() {
   }, [error, hideSplash]);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={navigationTheme(colorScheme === 'dark' ? 'dark' : 'light')}>
       {error ? (
         <ErrorView />
       ) : success ? (
         <SeededApp onSettled={hideSplash} />
       ) : (
         <ThemedView style={styles.center}>
-          <ActivityIndicator accessibilityLabel={t.db.loading} />
+          <StatusMessage kind="loading" heading={t.db.loading} />
         </ThemedView>
       )}
     </ThemeProvider>
@@ -84,11 +105,5 @@ export default function RootLayout() {
 }
 
 const styles = {
-  center: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: Spacing.four,
-    gap: Spacing.two,
-  },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
 } as const;

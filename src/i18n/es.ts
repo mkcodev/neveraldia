@@ -2,6 +2,8 @@
  * All user-facing text lives here (Spanish) so the app can be translated later.
  * Keys are in English; values are the Spanish UI copy.
  */
+const products = (n: number) => (n === 1 ? '1 producto' : `${n} productos`);
+
 export const es = {
   app: {
     name: 'Neveraldia',
@@ -51,6 +53,20 @@ export const es = {
       inDays: (days: number) => (days === 1 ? 'Caduca mañana' : `Caduca en ${days} días`),
       on: (date: string) => `Caduca el ${date}`,
     },
+    searchIn: {
+      fridge: 'Buscar en la nevera',
+      freezer: 'Buscar en el congelador',
+      pantry: 'Buscar en la despensa',
+    },
+    showCategories: 'Mostrar filtro por categoría',
+    hideCategories: 'Ocultar filtro por categoría',
+    categoryLabel: 'Categoría',
+    row: {
+      a11yLabel: (name: string, quantity: string, expiry: string) =>
+        `${name}, ${quantity}. ${expiry}`,
+      showActions: 'Toca para ver las acciones',
+      hideActions: 'Toca para ocultar las acciones',
+    },
   },
   add: {
     title: 'Añadir producto',
@@ -69,7 +85,10 @@ export const es = {
       quantity: 'La cantidad debe ser un número mayor que 0.',
       date: 'La fecha no es válida. Usa el formato AAAA-MM-DD.',
       save: 'No se pudo guardar. Inténtalo de nuevo.',
+      review: 'No se ha guardado. Revisa los campos marcados.',
     },
+    suggestions: 'Productos que ya conoces',
+    datePlaceholder: '2026-01-31',
   },
   quick: {
     title: 'Decirlo con palabras',
@@ -118,6 +137,8 @@ export const es = {
         too_long: 'La frase es demasiado larga.',
       },
     },
+    emptyTitle: 'No queda nada que guardar',
+    emptyBody: 'Vuelve atrás y escribe otra frase.',
   },
   scan: {
     title: 'Escanear código de barras',
@@ -136,6 +157,8 @@ export const es = {
     offline: 'No se pudo consultar el catálogo (¿sin conexión?). Puedes añadirlo a mano.',
     rateLimit: 'Demasiadas consultas seguidas. Espera unos segundos y vuelve a intentarlo.',
     invalid: 'El código leído no es válido. Inténtalo de nuevo.',
+    checkingPermission: 'Comprobando el permiso de cámara…',
+    camera: 'Vista de la cámara. Apunta al código de barras.',
   },
   zones: {
     fridge: 'Nevera',
@@ -203,6 +226,14 @@ export const es = {
     addSuggestion: 'Añadir a la lista',
     addSuggestionAccessibility: (name: string) => `Añadir ${name} a la lista`,
     alreadyHave: (names: string[]) => `Ya tienes: ${names.join(', ')}.`,
+    summary: (pending: number, done: number) =>
+      done === 0
+        ? `${products(pending)} por comprar`
+        : `${pending} por comprar · ${done === 1 ? '1 comprado' : `${done} comprados`}`,
+    loading: 'Cargando la lista…',
+    errorBody: 'Vuelve a intentarlo. Tu lista no se ha modificado.',
+    forRecipes: (names: string[]) => `Para: ${names.join(', ')}`,
+    suggestionsLabel: 'Sugerencias para cocinar',
   },
   recipes: {
     title: 'Recetas',
@@ -254,6 +285,14 @@ export const es = {
       insufficient: 'No hay suficiente cantidad.',
       invalid: 'Revisa la cantidad.',
     },
+    count: (n: number) => (n === 1 ? '1 receta' : `${n} recetas`),
+    filtersLabel: 'Filtrar recetas',
+    loading: 'Cargando recetas…',
+    errorTitle: 'No se pudieron cargar las recetas',
+    errorBody: 'Vuelve a intentarlo. Tus datos no se han modificado.',
+    canCook: 'Puedes cocinarla',
+    missingCount: (n: number) => (n === 1 ? 'Falta 1 ingrediente' : `Faltan ${n} ingredientes`),
+    surpriseHeading: '¿Qué cocino con lo que caduca?',
   },
   settings: {
     title: 'Ajustes',
@@ -286,6 +325,8 @@ export const es = {
     },
     permissionDenied:
       'Las notificaciones están desactivadas. Actívalas en los ajustes del sistema para recibir avisos.',
+    notificationsSection: 'Avisos',
+    backupSection: 'Tus datos',
   },
   notifications: {
     channel: 'Caducidades',
@@ -303,6 +344,65 @@ export const es = {
     statusExpired: 'Caducado',
     statusSoon: 'Caduca pronto',
     statusOk: 'En buen estado',
+    subtitle: 'Lo que caduca en los próximos 7 días. Márcalo para que tu inventario cuadre.',
+    groups: {
+      expired: 'Ya caducado',
+      today: 'Hoy',
+      week: 'Esta semana',
+    },
+  },
+  ui: {
+    months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
+    days: {
+      today: 'Hoy',
+      none: '—',
+      unit: (days: number) => (days === 1 ? 'día' : 'días'),
+      pastUnit: (days: number) => (days === 1 ? 'día pas.' : 'días pas.'),
+    },
+    meta: {
+      expired: (date: string) => `Caducado · desde el ${date}`,
+      today: 'Caduca hoy',
+      soon: (date: string) => `Caduca pronto · el ${date}`,
+      ok: (date: string) => `Bien · el ${date}`,
+      none: 'Sin caducidad',
+    },
+    zoneSelector: {
+      label: 'Zona',
+      all: 'Todo',
+      short: { fridge: 'Nevera', freezer: 'Congel.', pantry: 'Despensa' },
+    },
+    zoneSummary: {
+      count: (n: number) => (n === 1 ? '1 producto' : `${n} productos`),
+      expiringWeek: (n: number) => (n === 1 ? '1 caduca esta semana' : `${n} caducan esta semana`),
+      expired: (n: number) => (n === 1 ? '1 caducado' : `${n} caducados`),
+      noDate: (n: number) => `${n} sin fecha`,
+      allGood: 'Todo en buen estado',
+    },
+    zoneHeading: (zone: string, n: number) =>
+      `${zone}, ${n === 1 ? '1 producto' : `${n} productos`}`,
+    alert: {
+      title: (n: number) =>
+        n === 1 ? '1 producto caduca esta semana' : `${n} productos caducan esta semana`,
+      expired: (n: number) =>
+        n === 1 ? '1 ya ha caducado · revisar ahora' : `${n} ya han caducado · revisar ahora`,
+      review: 'Revisar ahora',
+    },
+    addBar: {
+      label: 'Añadir productos',
+      scan: 'Escanear',
+      manual: 'A mano',
+      write: 'Escribir',
+      scanHint: 'Escanear el código de barras',
+      manualHint: 'Añadir un producto con el formulario',
+      writeHint: 'Escribir varios productos de una vez',
+    },
+    search: 'Buscar producto',
+    viewOptions: 'Ajustes de vista',
+    back: 'Volver',
+    close: 'Cerrar',
+    retry: 'Reintentar',
+    loading: 'Cargando…',
+    sectionLabel: (title: string, n: number) => `${title}, ${products(n)}`,
   },
   db: {
     loading: 'Preparando tus datos…',

@@ -8,9 +8,13 @@ export default function AppTabs() {
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundSelected}
-      labelStyle={{ selected: { color: colors.text } }}>
+      backgroundColor={colors.tabBackground}
+      indicatorColor={colors.tabActive}
+      iconColor={{ default: colors.textSecondary, selected: colors.tabActiveText }}
+      labelStyle={{
+        default: { color: colors.textSecondary, fontSize: 12 },
+        selected: { color: colors.text, fontSize: 12, fontWeight: '700' },
+      }}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>{t.tabs.inventory}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon md="kitchen" />

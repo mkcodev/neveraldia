@@ -1,19 +1,25 @@
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ActionButton } from '@/components/action-button';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
-import { Spacing } from '@/theme';
+import { Radius, Shadows, Spacing } from '@/theme';
 
 type Props = { message: string; onUndo: () => void };
 
+/** Snackbar confirming an action, with "Deshacer". Announced politely to screen readers. */
 export function UndoBar({ message, onUndo }: Props) {
+  const theme = useTheme();
   return (
-    <ThemedView type="backgroundSelected" style={styles.bar} accessibilityLiveRegion="polite">
-      <ThemedText style={styles.message}>{message}</ThemedText>
-      <ActionButton label={t.inventory.undo} onPress={onUndo} />
-    </ThemedView>
+    <View
+      accessibilityLiveRegion="polite"
+      style={[styles.bar, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+      <ThemedText type="callout" style={styles.message}>
+        {message}
+      </ThemedText>
+      <ActionButton label={t.inventory.undo} icon="undo" size="sm" onPress={onUndo} />
+    </View>
   );
 }
 
@@ -22,10 +28,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderRadius: 12,
+    borderRadius: Radius.lg,
+    borderWidth: StyleSheet.hairlineWidth,
     padding: Spacing.two,
     paddingLeft: Spacing.three,
     gap: Spacing.two,
+    ...Shadows.floating,
   },
   message: { flexShrink: 1 },
 });

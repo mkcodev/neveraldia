@@ -1,31 +1,27 @@
 import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedText } from '@/components/themed-text';
+import type { IconName } from '@/components/icon';
+import { ScreenHeader } from '@/components/screen-header';
+import { StatusMessage } from '@/components/status-message';
 import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/theme';
+import { BottomTabInset, MaxContentWidth } from '@/theme';
 
 type Props = {
   title: string;
   heading: string;
   body: string;
+  icon?: IconName;
 };
 
-/** Placeholder screen body: page title plus a friendly empty state. */
-export function EmptyState({ title, heading, body }: Props) {
+/** Whole-screen empty state: page title plus a friendly centered message. */
+export function EmptyState({ title, heading, body, icon }: Props) {
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="title" accessibilityRole="header">
-          {title}
-        </ThemedText>
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
+        <ScreenHeader title={title} />
         <ThemedView style={styles.empty}>
-          <ThemedText type="subtitle" style={styles.centered}>
-            {heading}
-          </ThemedText>
-          <ThemedText themeColor="textSecondary" style={styles.centered}>
-            {body}
-          </ThemedText>
+          <StatusMessage heading={heading} body={body} icon={icon} />
         </ThemedView>
       </SafeAreaView>
     </ThemedView>
@@ -34,15 +30,6 @@ export function EmptyState({ title, heading, body }: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center' },
-  safeArea: {
-    flex: 1,
-    width: '100%',
-    maxWidth: MaxContentWidth,
-    paddingHorizontal: Spacing.four,
-    paddingTop: Spacing.three,
-    paddingBottom: BottomTabInset,
-    gap: Spacing.three,
-  },
-  empty: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: Spacing.two },
-  centered: { textAlign: 'center' },
+  safeArea: { flex: 1, width: '100%', maxWidth: MaxContentWidth, paddingBottom: BottomTabInset },
+  empty: { flex: 1, justifyContent: 'center' },
 });

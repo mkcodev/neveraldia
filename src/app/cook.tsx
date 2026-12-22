@@ -1,10 +1,13 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ActionButton } from '@/components/action-button';
 import { Chip } from '@/components/chip';
+import { Icon, type IconName } from '@/components/icon';
+import { ScreenHeader } from '@/components/screen-header';
+import { StatusMessage } from '@/components/status-message';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { db } from '@/db/client';
@@ -18,17 +21,25 @@ import {
   planCook,
 } from '@/db/repositories/recipes';
 import { undoMany } from '@/db/repositories/stock';
-import { useTheme } from '@/hooks/use-theme';
+import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
 import { toDateString } from '@/lib/dates';
 import { rescheduleExpiryNotifications } from '@/notifications';
-import { MaxContentWidth, MIN_TOUCH_TARGET, Spacing } from '@/theme';
+import {
+  MaxContentWidth,
+  MIN_TOUCH_TARGET,
+  Radius,
+  Spacing,
+  Typography,
+  tabularNums,
+} from '@/theme';
 
 type Line = { lineId: number; name: string; quantity: string; unit: Unit; needsAmount: boolean };
 
 export default function CookScreen() {
   const router = useRouter();
   const theme = useTheme();
+  const { expiry } = usePalette();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const recipe = useMemo(() => loadRecipes().find((r) => r.id === id), [id]);
   const [servings, setServings] = useState(String(recipe?.servings ?? 1));
@@ -125,16 +136,35 @@ export default function CookScreen() {
     }
   };
 
-  const field = [
+  const field = (invalid?: boolean) => [
     styles.input,
-    { color: theme.text, borderColor: theme.border, backgroundColor: theme.backgroundElement },
+    {
+      color: theme.text,
+      backgroundColor: theme.surface,
+      borderColor: invalid ? expiry.expired.fg : theme.border,
+      borderWidth: invalid ? 2 : 1,
+    },
   ];
+
+  const close = () => router.back();
 
   if (!recipe) {
     return (
-      <ThemedView style={styles.center}>
-        <ThemedText type="subtitle">{t.recipes.notFound}</ThemedText>
-        <ActionButton label={t.recipes.close} onPress={() => router.back()} />
+      <ThemedView style={styles.container}>
+        <SafeAreaView style={styles.safeArea}>
+          <ScreenHeader
+            title={t.recipes.cookTitle}
+            action={{ icon: 'close', accessibilityLabel: t.recipes.close, onPress: close }}
+          />
+          <View style={styles.center}>
+            <StatusMessage
+              kind="error"
+              icon="utensils"
+              heading={t.recipes.notFound}
+              action={{ label: t.recipes.close, onPress: close }}
+            />
+          </View>
+        </SafeAreaView>
       </ThemedView>
     );
   }
@@ -142,35 +172,49 @@ export default function CookScreen() {
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
+        <ScreenHeader
+          title={recipe.name}
+          subtitle={t.recipes.cookTitle}
+          action={{ icon: 'close', accessibilityLabel: t.recipes.close, onPress: close }}
+        />
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <ThemedText type="title" accessibilityRole="header">
-            {recipe.name}
-          </ThemedText>
-
           {phase === 'review' ? (
             <View style={styles.block}>
-              <ThemedText themeColor="textSecondary">{t.recipes.cookBody}</ThemedText>
-              <ThemedText type="smallBold">{t.recipes.servingsLabel}</ThemedText>
-              <TextInput
-                value={servings}
-                onChangeText={rescale}
-                keyboardType="number-pad"
-                accessibilityLabel={t.recipes.servingsLabel}
-                style={field}
-              />
-              {lines.length === 0 ? (
-                <ThemedText accessibilityRole="alert">⚠ {t.recipes.nothingToUse}</ThemedText>
-              ) : null}
+              <ThemedText type="callout" themeColor="textSecondary" style={styles.body}>
+                {t.recipes.cookBody}
+              </ThemedText>
+              <View style={styles.servings}>
+                <ThemedText type="callout" style={[styles.label, styles.flex]}>
+                  {t.recipes.servingsLabel}
+                </ThemedText>
+                <TextInput
+                  value={servings}
+                  onChangeText={rescale}
+                  keyboardType="number-pad"
+                  accessibilityLabel={t.recipes.servingsLabel}
+                  style={[...field(), styles.servingsInput, tabularNums]}
+                />
+              </View>
+              {lines.length === 0 ? <Notice tone="warning" body={t.recipes.nothingToUse} /> : null}
               {lines.map((l, i) => (
-                <ThemedView key={l.lineId} type="backgroundElement" style={styles.card}>
-                  <ThemedText type="smallBold">{l.name}</ThemedText>
-                  <TextInput
-                    value={l.quantity}
-                    onChangeText={(v) => update(l.lineId, { quantity: v })}
-                    keyboardType="decimal-pad"
-                    accessibilityLabel={`${t.inventory.add}: ${l.name}`}
-                    style={field}
-                  />
+                <View
+                  key={l.lineId}
+                  style={[
+                    styles.card,
+                    { backgroundColor: theme.surface, borderColor: theme.border },
+                  ]}>
+                  <View style={styles.lineHead}>
+                    <ThemedText type="body" style={styles.flex}>
+                      {l.name}
+                    </ThemedText>
+                    <TextInput
+                      value={l.quantity}
+                      onChangeText={(v) => update(l.lineId, { quantity: v })}
+                      keyboardType="decimal-pad"
+                      accessibilityLabel={`${t.inventory.add}: ${l.name}`}
+                      style={[...field(!!problems[i]), styles.quantityInput, tabularNums]}
+                    />
+                  </View>
                   <View style={styles.chips}>
                     {UNITS.map((u) => (
                       <Chip
@@ -181,71 +225,164 @@ export default function CookScreen() {
                       />
                     ))}
                   </View>
-                  {l.needsAmount ? (
-                    <ThemedText type="small" themeColor="textSecondary">
-                      {t.recipes.needsAmount}
-                    </ThemedText>
-                  ) : null}
+                  {l.needsAmount ? <Notice tone="info" body={t.recipes.needsAmount} /> : null}
                   {problems[i] ? (
-                    <ThemedText accessibilityRole="alert">
-                      ⚠ {t.recipes.problems[problems[i] as 'invalid']}
-                    </ThemedText>
+                    <Notice tone="error" body={t.recipes.problems[problems[i] as 'invalid']} />
                   ) : null}
-                </ThemedView>
+                </View>
               ))}
-              {error ? <ThemedText accessibilityRole="alert">⚠ {error}</ThemedText> : null}
-              <View style={styles.buttons}>
-                <ActionButton label={t.recipes.cancel} onPress={() => router.back()} />
-                <ActionButton
-                  label={t.recipes.confirm}
-                  variant="primary"
-                  disabled={blocked}
-                  onPress={confirm}
-                />
-              </View>
             </View>
           ) : (
             <View style={styles.block} accessibilityLiveRegion="polite">
-              <ThemedText type="subtitle">
-                {undone ? t.recipes.undone : `✓ ${t.recipes.done}`}
-              </ThemedText>
-              {error ? <ThemedText accessibilityRole="alert">⚠ {error}</ThemedText> : null}
-              <View style={styles.buttons}>
-                {!undone ? <ActionButton label={t.recipes.undo} onPress={undo} /> : null}
-                <ActionButton
-                  label={t.recipes.close}
-                  variant="primary"
-                  onPress={() => router.back()}
-                />
-              </View>
+              {undone ? (
+                <Notice tone="info" icon="undo" title={t.recipes.undone} />
+              ) : (
+                <Notice tone="success" icon="check" title={t.recipes.done} />
+              )}
             </View>
           )}
         </ScrollView>
+
+        <View
+          style={[styles.footer, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          {error ? <Notice tone="error" body={error} /> : null}
+          <View style={styles.actions}>
+            {phase === 'review' ? (
+              <>
+                <ActionButton label={t.recipes.cancel} onPress={close} style={styles.grow} />
+                <ActionButton
+                  label={t.recipes.confirm}
+                  variant="primary"
+                  icon="check"
+                  disabled={blocked}
+                  onPress={confirm}
+                  style={styles.growMore}
+                />
+              </>
+            ) : (
+              <>
+                {!undone ? (
+                  <ActionButton
+                    label={t.recipes.undo}
+                    icon="undo"
+                    onPress={undo}
+                    style={styles.grow}
+                  />
+                ) : null}
+                <ActionButton
+                  label={t.recipes.close}
+                  variant="primary"
+                  onPress={close}
+                  style={styles.growMore}
+                />
+              </>
+            )}
+          </View>
+        </View>
       </SafeAreaView>
     </ThemedView>
+  );
+}
+
+type Tone = 'error' | 'warning' | 'success' | 'info';
+const TONE_ICONS: Record<Tone, IconName> = {
+  error: 'alert',
+  warning: 'alert',
+  success: 'check',
+  info: 'alert',
+};
+
+/** Inline message: icon + text (never colour alone); errors and warnings are announced. */
+function Notice({
+  tone,
+  title,
+  body,
+  icon,
+}: {
+  tone: Tone;
+  title?: string;
+  body?: ReactNode;
+  icon?: IconName;
+}) {
+  const theme = useTheme();
+  const { expiry } = usePalette();
+  const colors =
+    tone === 'error'
+      ? expiry.expired
+      : tone === 'warning'
+        ? expiry.soon
+        : tone === 'success'
+          ? expiry.ok
+          : { bg: theme.surfaceMuted, fg: theme.text };
+  const announce = tone === 'error' || tone === 'warning';
+  return (
+    <View
+      accessibilityRole={announce ? 'alert' : undefined}
+      style={[styles.notice, { backgroundColor: colors.bg }]}>
+      <Icon name={icon ?? TONE_ICONS[tone]} size={20} color={colors.fg} />
+      <View style={styles.flex}>
+        {title ? (
+          <ThemedText type="callout" style={[styles.label, { color: colors.fg }]}>
+            {title}
+          </ThemedText>
+        ) : null}
+        {body ? (
+          <ThemedText type="callout" style={[styles.body, { color: colors.fg }]}>
+            {body}
+          </ThemedText>
+        ) : null}
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center' },
   safeArea: { flex: 1, width: '100%', maxWidth: MaxContentWidth },
-  center: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: Spacing.four,
+  center: { flex: 1, justifyContent: 'center' },
+  content: {
+    paddingHorizontal: Spacing.threeHalf,
+    paddingBottom: Spacing.four,
     gap: Spacing.three,
   },
-  content: { padding: Spacing.four, gap: Spacing.three },
   block: { gap: Spacing.three },
-  card: { borderRadius: 16, padding: Spacing.three, gap: Spacing.two },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
-  buttons: { flexDirection: 'row', justifyContent: 'flex-end', gap: Spacing.two, flexWrap: 'wrap' },
-  input: {
-    minHeight: MIN_TOUCH_TARGET,
+  label: { fontWeight: '700' },
+  body: { fontWeight: '500' },
+  flex: { flex: 1 },
+  servings: { flexDirection: 'row', alignItems: 'center', gap: Spacing.twoHalf },
+  servingsInput: { width: 96, textAlign: 'center' },
+  card: {
+    borderRadius: Radius.lg,
     borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: Spacing.three,
-    fontSize: 16,
+    padding: Spacing.twoHalf,
+    gap: Spacing.twoHalf,
   },
+  lineHead: { flexDirection: 'row', alignItems: 'center', gap: Spacing.twoHalf },
+  quantityInput: { width: 104, textAlign: 'right' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  input: {
+    minHeight: 48,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.twoHalf + Spacing.half,
+    ...Typography.body,
+    fontWeight: '500',
+  },
+  notice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.twoHalf,
+    minHeight: MIN_TOUCH_TARGET,
+    paddingVertical: Spacing.two + Spacing.half,
+    paddingHorizontal: Spacing.twoHalf + Spacing.half,
+    borderRadius: Radius.md,
+  },
+  actions: { flexDirection: 'row', gap: Spacing.two },
+  footer: {
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.threeHalf,
+    paddingVertical: Spacing.twoHalf,
+    borderTopWidth: StyleSheet.hairlineWidth * 2,
+  },
+  grow: { flexGrow: 1, flexBasis: 'auto' },
+  growMore: { flexGrow: 2, flexBasis: 'auto' },
 });

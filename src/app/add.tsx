@@ -6,6 +6,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ActionButton } from '@/components/action-button';
 import { Chip } from '@/components/chip';
+import { Icon, ZONE_ICONS } from '@/components/icon';
+import { ListGroup } from '@/components/list-group';
+import { ScreenHeader } from '@/components/screen-header';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { db } from '@/db/client';
@@ -14,11 +17,21 @@ import { attachBarcode, findOrCreateProduct, searchProducts } from '@/db/reposit
 import { setMinStock } from '@/db/repositories/shopping';
 import { addBatch } from '@/db/repositories/stock';
 import { products as productsTable } from '@/db/schema';
-import { useTheme } from '@/hooks/use-theme';
+import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
+import { modalsUi } from '@/i18n/es-modals';
 import { addDays, isValidDateString, toDateString } from '@/lib/dates';
 import { rescheduleExpiryNotifications } from '@/notifications';
-import { MaxContentWidth, MIN_TOUCH_TARGET, Spacing } from '@/theme';
+import {
+  MaxContentWidth,
+  MIN_TOUCH_TARGET,
+  PRESSED_OPACITY,
+  Radius,
+  ROW_MIN_HEIGHT,
+  Spacing,
+  Typography,
+  tabularNums,
+} from '@/theme';
 
 type Product = typeof productsTable.$inferSelect;
 type Errors = Partial<Record<'name' | 'quantity' | 'date' | 'save', string>>;
@@ -26,6 +39,7 @@ type Errors = Partial<Record<'name' | 'quantity' | 'date' | 'save', string>>;
 export default function AddProductScreen() {
   const router = useRouter();
   const theme = useTheme();
+  const { expiry } = usePalette();
   const params = useLocalSearchParams<{
     productId?: string;
     barcode?: string;
@@ -112,21 +126,26 @@ export default function AddProductScreen() {
     }
   };
 
-  const fieldStyle = [
+  const fieldStyle = (invalid?: boolean) => [
     styles.input,
-    { color: theme.text, borderColor: theme.border, backgroundColor: theme.backgroundElement },
+    {
+      color: theme.text,
+      backgroundColor: theme.surface,
+      borderColor: invalid ? expiry.expired.fg : theme.border,
+      borderWidth: invalid ? 2 : 1,
+    },
   ];
 
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
+        <ScreenHeader
+          title={t.add.title}
+          action={{ icon: 'close', accessibilityLabel: t.add.cancel, onPress: () => router.back() }}
+        />
         <ScrollView contentContainerStyle={styles.form} keyboardShouldPersistTaps="handled">
-          <ThemedText type="title" accessibilityRole="header">
-            {t.add.title}
-          </ThemedText>
-
           <View style={styles.field}>
-            <ThemedText type="smallBold">{t.add.name}</ThemedText>
+            <FieldLabel>{t.add.name}</FieldLabel>
             <TextInput
               value={name}
               onChangeText={(v) => {
@@ -137,42 +156,55 @@ export default function AddProductScreen() {
               placeholderTextColor={theme.textSecondary}
               accessibilityLabel={t.add.name}
               autoCapitalize="sentences"
-              style={fieldStyle}
+              style={fieldStyle(!!errors.name)}
             />
-            {errors.name ? (
-              <ThemedText accessibilityRole="alert">⚠ {errors.name}</ThemedText>
-            ) : null}
-            {suggestions.map((p) => (
-              <Pressable
-                key={p.id}
-                onPress={() => pick(p)}
-                accessibilityRole="button"
-                accessibilityLabel={p.name}
-                style={[styles.suggestion, { borderColor: theme.border }]}>
-                <ThemedText>{p.name}</ThemedText>
-                <ThemedText type="small" themeColor="textSecondary">
-                  {t.categories[p.category]}
+            {errors.name ? <FieldError message={errors.name} /> : null}
+            {suggestions.length ? (
+              <View style={styles.suggestions}>
+                <ThemedText type="overline" themeColor="textSecondary">
+                  {modalsUi.add.suggestions}
                 </ThemedText>
-              </Pressable>
-            ))}
+                <ListGroup>
+                  {suggestions.map((p) => (
+                    <Pressable
+                      key={p.id}
+                      onPress={() => pick(p)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${p.name}, ${t.categories[p.category]}`}
+                      style={({ pressed }) => [
+                        styles.suggestion,
+                        { opacity: pressed ? PRESSED_OPACITY : 1 },
+                      ]}>
+                      <View style={styles.suggestionText}>
+                        <ThemedText type="body" numberOfLines={1}>
+                          {p.name}
+                        </ThemedText>
+                        <ThemedText type="meta" themeColor="textSecondary">
+                          {t.categories[p.category]}
+                        </ThemedText>
+                      </View>
+                      <Icon name="plus" size={20} color={theme.primary} />
+                    </Pressable>
+                  ))}
+                </ListGroup>
+              </View>
+            ) : null}
           </View>
 
           <View style={styles.field}>
-            <ThemedText type="smallBold">{t.add.quantity}</ThemedText>
+            <FieldLabel>{t.add.quantity}</FieldLabel>
             <TextInput
               value={quantity}
               onChangeText={setQuantity}
               keyboardType="decimal-pad"
               accessibilityLabel={t.add.quantity}
-              style={fieldStyle}
+              style={[fieldStyle(!!errors.quantity), tabularNums]}
             />
-            {errors.quantity ? (
-              <ThemedText accessibilityRole="alert">⚠ {errors.quantity}</ThemedText>
-            ) : null}
+            {errors.quantity ? <FieldError message={errors.quantity} /> : null}
           </View>
 
           <View style={styles.field}>
-            <ThemedText type="smallBold">{t.add.unit}</ThemedText>
+            <FieldLabel>{t.add.unit}</FieldLabel>
             <View style={styles.chips}>
               {UNITS.map((u) => (
                 <Chip key={u} label={t.units[u]} selected={unit === u} onPress={() => setUnit(u)} />
@@ -181,74 +213,176 @@ export default function AddProductScreen() {
           </View>
 
           <View style={styles.field}>
-            <ThemedText type="smallBold">{t.add.zone}</ThemedText>
-            <View style={styles.chips}>
-              {ZONES.map((z) => (
-                <Chip key={z} label={t.zones[z]} selected={zone === z} onPress={() => setZone(z)} />
-              ))}
-            </View>
+            <FieldLabel>{t.add.zone}</FieldLabel>
+            <ZonePicker value={zone} onChange={setZone} />
           </View>
 
           <View style={styles.field}>
-            <ThemedText type="smallBold">{t.add.expiresAt}</ThemedText>
+            <FieldLabel>{t.add.expiresAt}</FieldLabel>
             <TextInput
               value={expiresAt}
               onChangeText={setExpiresAt}
-              placeholder="2026-01-31"
+              placeholder={modalsUi.add.datePlaceholder}
               placeholderTextColor={theme.textSecondary}
               keyboardType="numbers-and-punctuation"
               accessibilityLabel={t.add.expiresAt}
-              style={fieldStyle}
+              accessibilityHint={t.add.expiresHint}
+              style={[fieldStyle(!!errors.date), tabularNums]}
             />
-            <ThemedText type="small" themeColor="textSecondary">
+            <ThemedText type="meta" themeColor="textSecondary" style={styles.hint}>
               {t.add.expiresHint}
             </ThemedText>
-            {errors.date ? (
-              <ThemedText accessibilityRole="alert">⚠ {errors.date}</ThemedText>
-            ) : null}
+            {errors.date ? <FieldError message={errors.date} /> : null}
           </View>
 
           <View style={styles.field}>
-            <ThemedText type="smallBold">{t.add.minStock}</ThemedText>
+            <FieldLabel>{t.add.minStock}</FieldLabel>
             <TextInput
               value={minStock}
               onChangeText={setMinStockText}
               keyboardType="decimal-pad"
               accessibilityLabel={t.add.minStock}
-              style={fieldStyle}
+              style={[fieldStyle(), tabularNums]}
             />
           </View>
 
-          {errors.save ? <ThemedText accessibilityRole="alert">⚠ {errors.save}</ThemedText> : null}
-
-          <View style={styles.buttons}>
-            <ActionButton label={t.add.cancel} onPress={() => router.back()} />
-            <ActionButton label={t.add.save} variant="primary" onPress={save} />
-          </View>
+          {errors.save ? <FieldError message={errors.save} /> : null}
         </ScrollView>
+
+        <View
+          style={[styles.footer, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <ActionButton label={t.add.cancel} onPress={() => router.back()} style={styles.grow} />
+          <ActionButton
+            label={t.add.save}
+            variant="primary"
+            icon="check"
+            onPress={save}
+            style={styles.growMore}
+          />
+        </View>
       </SafeAreaView>
     </ThemedView>
+  );
+}
+
+function FieldLabel({ children }: { children: string }) {
+  return (
+    <ThemedText type="callout" style={styles.label}>
+      {children}
+    </ThemedText>
+  );
+}
+
+/** Validation or save error: icon + text on the "expired" tint, announced as an alert. */
+function FieldError({ message }: { message: string }) {
+  const { expiry } = usePalette();
+  const colors = expiry.expired;
+  return (
+    <View accessibilityRole="alert" style={[styles.error, { backgroundColor: colors.bg }]}>
+      <Icon name="alert" size={18} color={colors.fg} />
+      <ThemedText type="callout" style={[styles.errorText, { color: colors.fg }]}>
+        {message}
+      </ThemedText>
+    </View>
+  );
+}
+
+/** Zone radio group: name + icon on each option; selection shown by tint, border, check and weight. */
+function ZonePicker({ value, onChange }: { value: Zone; onChange: (zone: Zone) => void }) {
+  const theme = useTheme();
+  const { zones } = usePalette();
+  return (
+    <View accessibilityRole="radiogroup" accessibilityLabel={t.add.zone} style={styles.zones}>
+      {ZONES.map((z) => {
+        const selected = z === value;
+        const colors = zones[z];
+        return (
+          <Pressable
+            key={z}
+            onPress={() => onChange(z)}
+            accessibilityRole="radio"
+            accessibilityLabel={t.zones[z]}
+            accessibilityState={{ selected, checked: selected }}
+            style={({ pressed }) => [
+              styles.zone,
+              {
+                backgroundColor: selected ? colors.tint : theme.surface,
+                borderColor: selected ? colors.color : theme.border,
+                borderWidth: selected ? 2 : 1,
+                opacity: pressed ? PRESSED_OPACITY : 1,
+              },
+            ]}>
+            <Icon name={selected ? 'check' : ZONE_ICONS[z]} size={20} color={colors.color} />
+            <ThemedText
+              type="meta"
+              numberOfLines={1}
+              style={{ fontWeight: selected ? '700' : '600' }}>
+              {t.zones[z]}
+            </ThemedText>
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center' },
   safeArea: { flex: 1, width: '100%', maxWidth: MaxContentWidth },
-  form: { padding: Spacing.four, gap: Spacing.three },
-  field: { gap: Spacing.one },
+  form: {
+    paddingHorizontal: Spacing.threeHalf,
+    paddingBottom: Spacing.four,
+    gap: Spacing.threeHalf,
+  },
+  field: { gap: Spacing.two },
+  label: { fontWeight: '700' },
+  hint: { fontWeight: '500' },
   input: {
-    minHeight: MIN_TOUCH_TARGET,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: Spacing.three,
-    fontSize: 16,
+    minHeight: 48,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.twoHalf + Spacing.half,
+    ...Typography.body,
+    fontWeight: '500',
   },
+  suggestions: { gap: Spacing.one + Spacing.half, marginTop: Spacing.one },
   suggestion: {
-    minHeight: MIN_TOUCH_TARGET,
-    borderBottomWidth: 1,
+    minHeight: 56,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.twoHalf,
     paddingVertical: Spacing.two,
-    justifyContent: 'center',
+    paddingHorizontal: Spacing.twoHalf + Spacing.half,
   },
+  suggestionText: { flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
-  buttons: { flexDirection: 'row', justifyContent: 'flex-end', gap: Spacing.two },
+  zones: { flexDirection: 'row', gap: Spacing.two },
+  zone: {
+    flex: 1,
+    minHeight: ROW_MIN_HEIGHT,
+    borderRadius: Radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.one,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.one,
+  },
+  error: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    minHeight: MIN_TOUCH_TARGET,
+    paddingVertical: Spacing.two,
+    paddingHorizontal: Spacing.twoHalf,
+    borderRadius: Radius.sm,
+  },
+  errorText: { flex: 1, fontWeight: '600' },
+  footer: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.threeHalf,
+    paddingVertical: Spacing.twoHalf,
+    borderTopWidth: StyleSheet.hairlineWidth * 2,
+  },
+  grow: { flex: 1 },
+  growMore: { flex: 1.3 },
 });

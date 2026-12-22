@@ -1,10 +1,13 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { useMemo, useState, type ReactNode } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ActionButton } from '@/components/action-button';
 import { Chip } from '@/components/chip';
+import { Icon, type IconName } from '@/components/icon';
+import { ScreenHeader } from '@/components/screen-header';
+import { StatusMessage } from '@/components/status-message';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { db } from '@/db/client';
@@ -17,12 +20,20 @@ import {
 } from '@/db/repositories/quick';
 import { parseWithAi } from '@/db/repositories/ai';
 import { undoMany } from '@/db/repositories/stock';
-import { useTheme } from '@/hooks/use-theme';
+import { usePalette, useTheme } from '@/hooks/use-theme';
 import { t } from '@/i18n/es';
+import { modalsUi } from '@/i18n/es-modals';
 import { toDateString } from '@/lib/dates';
 import { parseText } from '@/lib/parser';
 import { rescheduleExpiryNotifications } from '@/notifications';
-import { MaxContentWidth, MIN_TOUCH_TARGET, Spacing } from '@/theme';
+import {
+  MaxContentWidth,
+  MIN_TOUCH_TARGET,
+  Radius,
+  Spacing,
+  Typography,
+  tabularNums,
+} from '@/theme';
 
 type Row = {
   rowId: number;
@@ -48,6 +59,7 @@ function toQuickItems(rows: Row[]): QuickItem[] {
 export default function QuickScreen() {
   const router = useRouter();
   const theme = useTheme();
+  const { expiry } = usePalette();
   const [phase, setPhase] = useState<Phase>('input');
   const [text, setText] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
@@ -148,22 +160,57 @@ export default function QuickScreen() {
     }
   };
 
-  const field = [
+  const field = (invalid?: boolean) => [
     styles.input,
-    { color: theme.text, borderColor: theme.border, backgroundColor: theme.backgroundElement },
+    {
+      color: theme.text,
+      backgroundColor: theme.surface,
+      borderColor: invalid ? expiry.expired.fg : theme.border,
+      borderWidth: invalid ? 2 : 1,
+    },
   ];
+
+  const aiBlock = aiOffer ? (
+    <View style={[styles.aiCard, { backgroundColor: theme.surfaceMuted }]}>
+      <View style={styles.noticeRow}>
+        <Icon name="sparkles" size={20} color={theme.text} />
+        <ThemedText type="meta" style={styles.flex}>
+          {t.quick.ai.privacy}
+        </ThemedText>
+      </View>
+      {aiBusy ? (
+        <View style={styles.busy} accessibilityLiveRegion="polite">
+          <ActivityIndicator color={theme.primary} accessibilityElementsHidden />
+          <ThemedText type="callout">{t.quick.ai.working}</ThemedText>
+        </View>
+      ) : (
+        <ActionButton
+          label={t.quick.ai.offer}
+          icon="sparkles"
+          variant="primary"
+          onPress={() => void askAi()}
+        />
+      )}
+    </View>
+  ) : null;
 
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
+        <ScreenHeader
+          title={t.quick.title}
+          action={{
+            icon: 'close',
+            accessibilityLabel: t.quick.close,
+            onPress: () => router.back(),
+          }}
+        />
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <ThemedText type="title" accessibilityRole="header">
-            {t.quick.title}
-          </ThemedText>
-
           {phase === 'input' ? (
             <View style={styles.block}>
-              <ThemedText type="smallBold">{t.quick.prompt}</ThemedText>
+              <ThemedText type="callout" style={styles.label}>
+                {t.quick.prompt}
+              </ThemedText>
               <TextInput
                 value={text}
                 onChangeText={setText}
@@ -171,49 +218,40 @@ export default function QuickScreen() {
                 placeholderTextColor={theme.textSecondary}
                 accessibilityLabel={t.quick.prompt}
                 multiline
-                style={[...field, styles.multiline]}
+                style={[...field(), styles.multiline]}
               />
-              {error ? (
-                <View accessibilityRole="alert">
-                  <ThemedText type="smallBold">⚠ {t.quick.unknownTitle}</ThemedText>
-                  <ThemedText themeColor="textSecondary">{error}</ThemedText>
-                </View>
-              ) : null}
-              {aiOffer ? (
-                <View style={styles.block}>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    {t.quick.ai.privacy}
-                  </ThemedText>
-                  <ActionButton
-                    label={aiBusy ? t.quick.ai.working : t.quick.ai.offer}
-                    disabled={aiBusy}
-                    onPress={() => void askAi()}
-                  />
-                </View>
-              ) : null}
-              <View style={styles.buttons}>
-                <ActionButton label={t.quick.close} onPress={() => router.back()} />
-                <ActionButton
-                  label={t.quick.understand}
-                  variant="primary"
-                  disabled={!text.trim()}
-                  onPress={understand}
-                />
-              </View>
+              {error ? <Notice tone="warning" title={t.quick.unknownTitle} body={error} /> : null}
+              {aiBlock}
             </View>
           ) : null}
 
           {phase === 'review' ? (
             <View style={styles.block}>
-              <ThemedText type="subtitle" accessibilityRole="header">
-                {t.quick.reviewTitle}
-              </ThemedText>
-              <ThemedText themeColor="textSecondary">{t.quick.reviewBody}</ThemedText>
-              {note ? <ThemedText accessibilityRole="alert">⚠ {note}</ThemedText> : null}
+              <View style={styles.intro}>
+                <ThemedText type="heading" accessibilityRole="header">
+                  {t.quick.reviewTitle}
+                </ThemedText>
+                <ThemedText type="callout" themeColor="textSecondary" style={styles.body}>
+                  {t.quick.reviewBody}
+                </ThemedText>
+              </View>
+              {note ? <Notice tone="warning" body={note} /> : null}
+              {rows.length === 0 ? (
+                <StatusMessage
+                  icon="pen"
+                  heading={modalsUi.quick.emptyTitle}
+                  body={modalsUi.quick.emptyBody}
+                />
+              ) : null}
               {rows.map((r, i) => {
                 const problem = problems[i];
                 return (
-                  <ThemedView key={r.rowId} type="backgroundElement" style={styles.card}>
+                  <View
+                    key={r.rowId}
+                    style={[
+                      styles.card,
+                      { backgroundColor: theme.surface, borderColor: theme.border },
+                    ]}>
                     <View style={styles.chips}>
                       {ACTIONS.map((a) => (
                         <Chip
@@ -224,19 +262,31 @@ export default function QuickScreen() {
                         />
                       ))}
                     </View>
-                    <TextInput
-                      value={r.name}
-                      onChangeText={(v) => update(r.rowId, { name: v })}
-                      accessibilityLabel={t.quick.name}
-                      style={field}
-                    />
-                    <TextInput
-                      value={r.quantity}
-                      onChangeText={(v) => update(r.rowId, { quantity: v })}
-                      keyboardType="decimal-pad"
-                      accessibilityLabel={t.quick.quantity}
-                      style={field}
-                    />
+                    <View style={styles.row}>
+                      <View style={styles.nameField}>
+                        <ThemedText type="meta" themeColor="textSecondary">
+                          {t.quick.name}
+                        </ThemedText>
+                        <TextInput
+                          value={r.name}
+                          onChangeText={(v) => update(r.rowId, { name: v })}
+                          accessibilityLabel={t.quick.name}
+                          style={field(!!problem)}
+                        />
+                      </View>
+                      <View style={styles.quantityField}>
+                        <ThemedText type="meta" themeColor="textSecondary">
+                          {t.quick.quantity}
+                        </ThemedText>
+                        <TextInput
+                          value={r.quantity}
+                          onChangeText={(v) => update(r.rowId, { quantity: v })}
+                          keyboardType="decimal-pad"
+                          accessibilityLabel={t.quick.quantity}
+                          style={[...field(!!problem), tabularNums]}
+                        />
+                      </View>
+                    </View>
                     <View style={styles.chips}>
                       {UNITS.map((u) => (
                         <Chip
@@ -247,85 +297,206 @@ export default function QuickScreen() {
                         />
                       ))}
                     </View>
-                    {r.assumed ? (
-                      <ThemedText type="small" themeColor="textSecondary">
-                        {t.quick.assumed}
-                      </ThemedText>
-                    ) : null}
-                    {problem ? (
-                      <ThemedText accessibilityRole="alert">
-                        ⚠ {t.quick.problems[problem]}
-                      </ThemedText>
-                    ) : null}
+                    {r.assumed ? <Notice tone="info" body={t.quick.assumed} /> : null}
+                    {problem ? <Notice tone="error" body={t.quick.problems[problem]} /> : null}
                     <ActionButton
                       label={t.quick.remove}
                       accessibilityLabel={t.quick.removeItem(r.name)}
+                      icon="trash"
+                      size="sm"
                       onPress={() => setRows((rs) => rs.filter((x) => x.rowId !== r.rowId))}
+                      style={styles.remove}
                     />
-                  </ThemedView>
+                  </View>
                 );
               })}
-              {error ? <ThemedText accessibilityRole="alert">⚠ {error}</ThemedText> : null}
-              {aiOffer ? (
-                <View style={styles.block}>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    {t.quick.ai.privacy}
-                  </ThemedText>
-                  <ActionButton
-                    label={aiBusy ? t.quick.ai.working : t.quick.ai.offer}
-                    disabled={aiBusy}
-                    onPress={() => void askAi()}
-                  />
-                </View>
-              ) : null}
-              <View style={styles.buttons}>
-                <ActionButton label={t.quick.back} onPress={() => setPhase('input')} />
-                <ActionButton
-                  label={t.quick.confirm}
-                  variant="primary"
-                  disabled={blocked}
-                  onPress={confirm}
-                />
-              </View>
+              {error ? <Notice tone="error" body={error} /> : null}
+              {aiBlock}
             </View>
           ) : null}
 
           {phase === 'done' ? (
             <View style={styles.block} accessibilityLiveRegion="polite">
-              <ThemedText type="subtitle">
-                {undone ? t.quick.undone : `✓ ${t.quick.done}`}
-              </ThemedText>
-              {error ? <ThemedText accessibilityRole="alert">⚠ {error}</ThemedText> : null}
-              <View style={styles.buttons}>
-                {!undone ? <ActionButton label={t.quick.undo} onPress={undo} /> : null}
-                <ActionButton
-                  label={t.quick.close}
-                  variant="primary"
-                  onPress={() => router.back()}
-                />
-              </View>
+              {undone ? (
+                <Notice tone="info" icon="undo" title={t.quick.undone} />
+              ) : (
+                <Notice tone="success" icon="check" title={t.quick.done} />
+              )}
+              {error ? <Notice tone="error" body={error} /> : null}
             </View>
           ) : null}
         </ScrollView>
+
+        <View
+          style={[styles.footer, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+          {phase === 'input' ? (
+            <>
+              <ActionButton
+                label={t.quick.close}
+                onPress={() => router.back()}
+                style={styles.grow}
+              />
+              <ActionButton
+                label={t.quick.understand}
+                variant="primary"
+                icon="check"
+                disabled={!text.trim()}
+                onPress={understand}
+                style={styles.growMore}
+              />
+            </>
+          ) : null}
+          {phase === 'review' ? (
+            <>
+              <ActionButton
+                label={t.quick.back}
+                icon="chevronLeft"
+                onPress={() => setPhase('input')}
+                style={styles.grow}
+              />
+              <ActionButton
+                label={t.quick.confirm}
+                variant="primary"
+                icon="check"
+                disabled={blocked}
+                onPress={confirm}
+                style={styles.growMore}
+              />
+            </>
+          ) : null}
+          {phase === 'done' ? (
+            <>
+              {!undone ? (
+                <ActionButton label={t.quick.undo} icon="undo" onPress={undo} style={styles.grow} />
+              ) : null}
+              <ActionButton
+                label={t.quick.close}
+                variant="primary"
+                onPress={() => router.back()}
+                style={styles.growMore}
+              />
+            </>
+          ) : null}
+        </View>
       </SafeAreaView>
     </ThemedView>
+  );
+}
+
+type Tone = 'error' | 'warning' | 'success' | 'info';
+const TONE_ICONS: Record<Tone, IconName> = {
+  error: 'alert',
+  warning: 'alert',
+  success: 'check',
+  info: 'alert',
+};
+
+/** Inline message: icon + text (never colour alone); errors and warnings are announced. */
+function Notice({
+  tone,
+  title,
+  body,
+  icon,
+}: {
+  tone: Tone;
+  title?: string;
+  body?: ReactNode;
+  icon?: IconName;
+}) {
+  const theme = useTheme();
+  const { expiry } = usePalette();
+  const colors =
+    tone === 'error'
+      ? expiry.expired
+      : tone === 'warning'
+        ? expiry.soon
+        : tone === 'success'
+          ? expiry.ok
+          : { bg: theme.surfaceMuted, fg: theme.text };
+  const announce = tone === 'error' || tone === 'warning';
+  return (
+    <View
+      accessibilityRole={announce ? 'alert' : undefined}
+      style={[styles.notice, { backgroundColor: colors.bg }]}>
+      <Icon name={icon ?? TONE_ICONS[tone]} size={20} color={colors.fg} />
+      <View style={styles.flex}>
+        {title ? (
+          <ThemedText type="callout" style={[styles.label, { color: colors.fg }]}>
+            {title}
+          </ThemedText>
+        ) : null}
+        {body ? (
+          <ThemedText type="callout" style={[styles.body, { color: colors.fg }]}>
+            {body}
+          </ThemedText>
+        ) : null}
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center' },
   safeArea: { flex: 1, width: '100%', maxWidth: MaxContentWidth },
-  content: { padding: Spacing.four, gap: Spacing.three },
-  block: { gap: Spacing.three },
-  card: { borderRadius: 16, padding: Spacing.three, gap: Spacing.two },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
-  buttons: { flexDirection: 'row', justifyContent: 'flex-end', gap: Spacing.two, flexWrap: 'wrap' },
-  input: {
-    minHeight: MIN_TOUCH_TARGET,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: Spacing.three,
-    fontSize: 16,
+  content: {
+    paddingHorizontal: Spacing.threeHalf,
+    paddingBottom: Spacing.four,
+    gap: Spacing.three,
   },
-  multiline: { minHeight: 120, paddingTop: Spacing.two, textAlignVertical: 'top' },
+  block: { gap: Spacing.three },
+  intro: { gap: Spacing.one },
+  label: { fontWeight: '700' },
+  body: { fontWeight: '500' },
+  flex: { flex: 1 },
+  card: {
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    padding: Spacing.twoHalf,
+    gap: Spacing.twoHalf,
+  },
+  row: { flexDirection: 'row', gap: Spacing.two },
+  nameField: { flex: 2, gap: Spacing.one },
+  quantityField: { flex: 1, gap: Spacing.one },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  remove: { alignSelf: 'flex-end' },
+  input: {
+    minHeight: 48,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.twoHalf + Spacing.half,
+    ...Typography.body,
+    fontWeight: '500',
+  },
+  multiline: {
+    minHeight: 120,
+    paddingTop: Spacing.twoHalf,
+    paddingBottom: Spacing.twoHalf,
+    textAlignVertical: 'top',
+  },
+  aiCard: { borderRadius: Radius.lg, padding: Spacing.twoHalf, gap: Spacing.twoHalf },
+  noticeRow: { flexDirection: 'row', gap: Spacing.twoHalf },
+  busy: {
+    minHeight: 48,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.two,
+  },
+  notice: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.twoHalf,
+    minHeight: MIN_TOUCH_TARGET,
+    paddingVertical: Spacing.two + Spacing.half,
+    paddingHorizontal: Spacing.twoHalf + Spacing.half,
+    borderRadius: Radius.md,
+  },
+  footer: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+    paddingHorizontal: Spacing.threeHalf,
+    paddingVertical: Spacing.twoHalf,
+    borderTopWidth: StyleSheet.hairlineWidth * 2,
+  },
+  grow: { flex: 1 },
+  growMore: { flex: 1.3 },
 });

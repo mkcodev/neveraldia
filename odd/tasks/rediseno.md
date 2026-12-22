@@ -42,3 +42,4 @@ Solo capa visual: no tocar `src/lib` ni `src/db`. Textos en `src/i18n/es.ts`.
 - L9: T6: lint, typecheck y 245 tests en verde; revisión visual en web (Chrome headless, claro y oscuro, 390 y 360 px). Corregidos textos cortados, chips < 44 px y un prop nativo filtrado a web. Sin probar en Android: pestañas nativas, cámara, notificaciones, teclado. `Risk: item 6 (las pantallas no tienen tests de componentes)`.
 - L10: Revisión nativa review-4a418ebf7cf7eb24 (e1c76b9..HEAD, legibilidad y fiabilidad) aprobada. Avisos no bloqueantes pendientes: R2-001..004, R3-001..004.
 - L11: "arregla los R3" → T7 (R3-001, R3-002, R3-003; R3-004, tests, queda aparte).
+- L12: T7 verificado (verificador independiente, sin revisión visual) y revisión review-0bf25106ece10cfc aprobada; queda el aviso no bloqueante de falta de tests de pantalla.

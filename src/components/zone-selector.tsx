@@ -65,14 +65,16 @@ export function ZoneSelector({ value, onChange }: Props) {
 const styles = StyleSheet.create({
   track: { flexDirection: 'row', gap: Spacing.half, padding: Spacing.one, borderRadius: Radius.lg },
   option: {
-    flex: 1,
+    // Width follows the label so the longest zone name is not truncated.
+    flexGrow: 1,
+    flexBasis: 'auto',
     minHeight: MIN_TOUCH_TARGET,
     borderRadius: Radius.sm,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.one + Spacing.half,
-    paddingHorizontal: Spacing.one,
+    gap: Spacing.one,
+    paddingHorizontal: Spacing.half,
   },
   selected: Shadows.segment,
 });

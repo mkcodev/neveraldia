@@ -202,8 +202,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.two + Spacing.half,
     paddingBottom: Spacing.two + Spacing.half,
   },
-  actions: { flexDirection: 'row', gap: Spacing.two },
-  action: { flex: 1, paddingHorizontal: Spacing.two },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
+  action: { flexGrow: 1, flexBasis: 'auto', paddingHorizontal: Spacing.two },
   feedback: {
     position: 'absolute',
     left: Spacing.twoHalf,

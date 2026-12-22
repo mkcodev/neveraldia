@@ -38,6 +38,8 @@ export function Chip({ label, selected = false, onPress }: Props) {
 const styles = StyleSheet.create({
   chip: {
     minHeight: MIN_TOUCH_TARGET,
+    minWidth: MIN_TOUCH_TARGET,
+    justifyContent: 'center',
     paddingHorizontal: Spacing.three,
     borderRadius: Radius.pill,
     flexDirection: 'row',

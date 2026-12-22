@@ -382,6 +382,6 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.twoHalf,
     borderTopWidth: StyleSheet.hairlineWidth * 2,
   },
-  grow: { flex: 1 },
-  growMore: { flex: 1.3 },
+  grow: { flexGrow: 1, flexBasis: 'auto' },
+  growMore: { flexGrow: 2, flexBasis: 'auto' },
 });

@@ -63,6 +63,7 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     ...Shadows.floating,
   },
-  primary: { flex: 1.3, paddingHorizontal: Spacing.two },
-  secondary: { flex: 1, paddingHorizontal: Spacing.two },
+  // Widths follow the labels so none is truncated on narrow phones.
+  primary: { flexGrow: 1.3, flexBasis: 'auto', paddingHorizontal: Spacing.two },
+  secondary: { flexGrow: 1, flexBasis: 'auto', paddingHorizontal: Spacing.two },
 });

@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 /** Stroke icons from the approved artboard (24×24 viewBox, stroke 2). */
@@ -55,6 +56,12 @@ export type IconName = keyof typeof PATHS;
 type Props = { name: IconName; size?: number; color: string };
 
 /** Decorative icon: hidden from screen readers; pair it with visible text or an a11y label. */
+// `importantForAccessibility` is native only; on web it leaks to the DOM as an unknown prop.
+const HIDDEN_FROM_READERS =
+  Platform.OS === 'web'
+    ? ({ 'aria-hidden': true } as const)
+    : ({ importantForAccessibility: 'no-hide-descendants' } as const);
+
 export function Icon({ name, size = 20, color }: Props) {
   return (
     <Svg
@@ -67,7 +74,7 @@ export function Icon({ name, size = 20, color }: Props) {
       strokeLinecap="round"
       strokeLinejoin="round"
       accessible={false}
-      importantForAccessibility="no-hide-descendants"
+      {...HIDDEN_FROM_READERS}
       pointerEvents="none">
       {PATHS[name].map((d) => (
         <Path key={d} d={d} />
